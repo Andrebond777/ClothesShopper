@@ -11,11 +11,10 @@ function loadDataTable() {
             "url": "/Admin/User/GetAll"
         },
         "columns": [
-            { "data": "name", "width": "15%" },
-            { "data": "email", "width": "15%" },
-            { "data": "phoneNumber", "width": "15%" },
-            { "data": "company.name", "width": "15%" },
-            { "data": "role", "width": "15%" },
+            { "data": "name", "width": "20%" },
+            { "data": "email", "width": "20%" },
+            { "data": "phoneNumber", "width": "20%" },
+            { "data": "role", "width": "20%" },
             {
                 "data": {
                     id: "id", lockoutEnd: "lockoutEnd"
@@ -43,7 +42,7 @@ function loadDataTable() {
                            `;
                     }
                     
-                }, "width": "25%"
+                }, "width": "15%"
             }
         ]
     });

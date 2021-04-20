@@ -97,11 +97,6 @@ namespace BulkyBook.Areas.Identity.Pages.Account
 
             Input = new InputModel()
             {
-                CompanyList = _unitOfWork.Company.GetAll().Select(i => new SelectListItem
-                {
-                    Text = i.Name,
-                    Value = i.Id.ToString()
-                }),
                 RoleList = _roleManager.Roles.Where(u => u.Name != SD.Role_User_Indi).Select(x=>x.Name).Select(i => new SelectListItem
                 {
                     Text = i,
@@ -122,7 +117,7 @@ namespace BulkyBook.Areas.Identity.Pages.Account
                 {
                     UserName = Input.Email,
                     Email = Input.Email,
-                    CompanyId = Input.CompanyId,
+                    //CompanyId = Input.CompanyId,
                     StreetAddress = Input.StreetAddress,
                     City = Input.City,
                     State = Input.State,
@@ -143,10 +138,10 @@ namespace BulkyBook.Areas.Identity.Pages.Account
                     }
                     else
                     {
-                        if(user.CompanyId > 0)
-                        {
-                            await _userManager.AddToRoleAsync(user, SD.Role_User_Comp);
-                        }
+                        //if(user.CompanyId > 0)
+                        //{
+                        //    await _userManager.AddToRoleAsync(user, SD.Role_User_Comp);
+                        //}
                         await _userManager.AddToRoleAsync(user, user.Role);
                     }
 
@@ -215,11 +210,6 @@ namespace BulkyBook.Areas.Identity.Pages.Account
             }
             Input = new InputModel()
             {
-                CompanyList = _unitOfWork.Company.GetAll().Select(i => new SelectListItem
-                {
-                    Text = i.Name,
-                    Value = i.Id.ToString()
-                }),
                 RoleList = _roleManager.Roles.Where(u => u.Name != SD.Role_User_Indi).Select(x => x.Name).Select(i => new SelectListItem
                 {
                     Text = i,

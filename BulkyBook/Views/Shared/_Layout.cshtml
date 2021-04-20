@@ -161,20 +161,13 @@
                                         <a href="#">Content Management<i class="fa fa-angle-down"></i></a>
                                         <ul role="menu" class="sub-menu">
                                             <li><a asp-area="Admin" asp-controller="Category" asp-action="Index">Category</a></li>
-                                            <li><a asp-area="Admin" asp-controller="CoverType" asp-action="Index">Cover Type</a></li>
                                             <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Product</a></li>
                                         </ul>
                                     </li>
                                 }
                                 @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
                                 {
-                                    <li class="dropdown">
-                                        <a href="#">User / Company<i class="fa fa-angle-down"></i></a>
-                                        <ul role="menu" class="sub-menu">
-                                            <li><a asp-area="Admin" asp-controller="Company" asp-action="Index">Company</a></li>
-                                            <li><a asp-area="Admin" asp-controller="User" asp-action="Index">User</a></li>
-                                        </ul>
-                                    </li>
+                                    <li><a asp-area="Admin" asp-controller="User" asp-action="Index">Пользователи</a></li>
                                 }
                                 <li class="nav-item">
                                     <a class="nav-link" asp-area="Admin" asp-controller="Order" asp-action="Index">
@@ -193,7 +186,7 @@
                                     <li class="nav-item">
                                         <a class="nav-link" asp-area="Admin" asp-controller="BrainTree" asp-action="Index">BrainTree</a>
                                     </li>
-                                }                              
+                                }
                             </ul>
                         </div>
                     </div>
