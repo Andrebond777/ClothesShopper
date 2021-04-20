@@ -31,9 +31,9 @@ namespace BulkyBook.Areas.Customer.Controllers
         {
             IEnumerable<Product> productList;
             if (categoryName == null)
-                productList = _unitOfWork.Product.GetAll(includeProperties: "Category,CoverType");
+                productList = _unitOfWork.Product.GetAll(includeProperties: "Category");
             else
-                productList = _unitOfWork.Product.GetAll(s => s.Category.Name == categoryName, includeProperties: "Category,CoverType");
+                productList = _unitOfWork.Product.GetAll(s => s.Category.Name == categoryName, includeProperties: "Category");
 
             var claimsIdentity = (ClaimsIdentity)User.Identity;
             var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);
@@ -50,29 +50,10 @@ namespace BulkyBook.Areas.Customer.Controllers
             return View(productList);
         }
 
-        //public IActionResult Index(string categoryName)
-        //{
-        //    IEnumerable<Product> productList = _unitOfWork.Product.GetAll(s => s.Category.Name == categoryName, includeProperties: "Category,CoverType");
-
-        //    var claimsIdentity = (ClaimsIdentity)User.Identity;
-        //    var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);
-        //    if (claim != null)
-        //    {
-        //        var count = _unitOfWork.ShoppingCart
-        //            .GetAll(c => c.ApplicationUserId == claim.Value)
-        //            .ToList().Count();
-
-        //        HttpContext.Session.SetInt32(SD.ssShoppingCart, count);
-        //    }
-
-
-        //    return View(productList);
-        //}
-
         public IActionResult Details(int id)
         {
             var productFromDb = _unitOfWork.Product.
-                        GetFirstOrDefault(u => u.Id == id, includeProperties: "Category,CoverType");
+                        GetFirstOrDefault(u => u.Id == id, includeProperties: "Category");
             ShoppingCart cartObj = new ShoppingCart()
             {
                 Product = productFromDb,
@@ -123,7 +104,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             else
             {
                 var productFromDb = _unitOfWork.Product.
-                        GetFirstOrDefault(u => u.Id == CartObject.ProductId, includeProperties: "Category,CoverType");
+                        GetFirstOrDefault(u => u.Id == CartObject.ProductId, includeProperties: "Category");
                 ShoppingCart cartObj = new ShoppingCart()
                 {
                     Product = productFromDb,
