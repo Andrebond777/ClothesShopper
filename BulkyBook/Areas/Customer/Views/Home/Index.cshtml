@@ -196,14 +196,14 @@
                         </div>
                     </div><!--/brands_products-->
 
-                    <div class="price-range">
+                    <!--<div class="price-range">-->
                         <!--price-range-->
-                        <h2>Price Range</h2>
+                        <!--<h2>Price Range</h2>
                         <div class="well text-center">
                             <input type="text" class="span2" value="" data-slider-min="0" data-slider-max="600" data-slider-step="5" data-slider-value="[250,450]" id="sl2"><br />
                             <b class="pull-left">$ 0</b> <b class="pull-right">$ 600</b>
                         </div>
-                    </div><!--/price-range-->
+                    </div>--><!--/price-range-->
 
                     <div class="shipping text-center">
                         <!--shipping-->
@@ -216,7 +216,7 @@
             <div class="col-sm-9 padding-right">
                 <div class="features_items">
                     <!--features_items-->
-                    <h2 class="title text-center">Features Items</h2>
+                    <h2 class="title text-center">Товари</h2>
                     <div class="col-sm-4">
                         <div class="product-image-wrapper">
                             @foreach (var product in Model)
@@ -247,9 +247,8 @@
                                 <div class="single-products">
                                     <div class="productinfo text-center">
                                         <a asp-action="Details" asp-route-id="@product.Id"> <img src="@product.ImageUrl" alt="Фото..." /> </a>  
-                                        <h2>$@product.ListPrice.ToString("0.00")</h2>
+                                        <h2>$@product.Price.ToString("0.00")</h2>
                                         <p>@product.Title</p>
-                                        <p>@product.Author</p>
                                         <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</a>
                                     </div>        
                                 </div>
@@ -264,9 +263,9 @@
                     </div>
                 </div><!--features_items-->
 
-                <div class="category-tab">
+                <!--<div class="category-tab">-->
                     <!--category-tab-->
-                    <div class="col-sm-12">
+                    <!--<div class="col-sm-12">
                         <ul class="nav nav-tabs">
                             <li class="active"><a href="#tshirt" data-toggle="tab">T-Shirt</a></li>
                             <li><a href="#blazers" data-toggle="tab">Blazers</a></li>
@@ -551,11 +550,11 @@
                             </div>
                         </div>
                     </div>
-                </div><!--/category-tab-->
+                </div>--><!--/category-tab-->
 
-                <div class="recommended_items">
+                <!--<div class="recommended_items">-->
                     <!--recommended_items-->
-                    <h2 class="title text-center">recommended items</h2>
+                    <!--<h2 class="title text-center">recommended items</h2>
 
                     <div id="recommended-item-carousel" class="carousel slide" data-ride="carousel">
                         <div class="carousel-inner">
@@ -649,7 +648,7 @@
                             <i class="fa fa-angle-right"></i>
                         </a>
                     </div>
-                </div><!--/recommended_items-->
+                </div>--><!--/recommended_items-->
 
             </div>
         </div>

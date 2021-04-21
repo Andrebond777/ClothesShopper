@@ -26,27 +26,6 @@ namespace BulkyBook.Utility
         public const string PaymentStatusDelayedPayment = "ApprovedForDelayedPayment";
         public const string PaymentStatusRejected = "Rejected";
 
-
-
-        public static double GetPriceBasedOnQuantity(double quantity, double price, double price50, double price100)
-        {
-            if(quantity < 50)
-            {
-                return price;
-            }
-            else
-            {
-                if(quantity < 100)
-                {
-                    return price50;
-                }
-                else
-                {
-                    return price100;
-                }
-            }
-        }
-
         public static string ConvertToRawHtml(string source)
         {
             char[] array = new char[source.Length];

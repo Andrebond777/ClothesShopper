@@ -50,17 +50,20 @@ namespace BulkyBook.Areas.Identity.Pages.Account
 
         public class InputModel
         {
+            public string StreetAddress { get; set; }
+            public string City { get; set; }
+            public string PostalCode { get; set; }
+            public string PhoneNumber { get; set; }
+            public bool IsMale { get; set; }
             [Required]
             [EmailAddress]
             public string Email { get; set; }
 
             [Required]
             public string Name { get; set; }
-            public string StreetAddress { get; set; }
-            public string City { get; set; }
-            public string State { get; set; }
-            public string PostalCode { get; set; }
-            public string PhoneNumber { get; set; }
+            [Required]
+            public string SurName { get; set; }
+
         }
 
         public IActionResult OnGetAsync()
@@ -138,10 +141,11 @@ namespace BulkyBook.Areas.Identity.Pages.Account
                     Email = Input.Email,
                     StreetAddress = Input.StreetAddress,
                     City = Input.City,
-                    State = Input.State,
                     PostalCode = Input.PostalCode,
                     Name = Input.Name,
+                    SurName = Input.SurName,
                     PhoneNumber = Input.PhoneNumber,
+                    IsMale = Input.IsMale,
                 };
                 var result = await _userManager.CreateAsync(user);
                 if (result.Succeeded)

@@ -76,15 +76,19 @@ namespace BulkyBook.Areas.Identity.Pages.Account
             [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
             public string ConfirmPassword { get; set; }
 
-            [Required]
-            public string Name { get; set; }
+
+            
             public string StreetAddress { get; set; }
             public string City { get; set; }
-            public string State { get; set; }
             public string PostalCode { get; set; }
             public string PhoneNumber { get; set; }
-            public int? CompanyId { get; set; }
+            public bool IsMale { get; set; }
+
+            [Required]
+            public string Name { get; set; }
             public string Role { get; set; }
+            [Required]
+            public string SurName { get; set; }
 
             public IEnumerable<SelectListItem> CompanyList { get; set; }
             public IEnumerable<SelectListItem> RoleList { get; set; }
@@ -117,14 +121,13 @@ namespace BulkyBook.Areas.Identity.Pages.Account
                 {
                     UserName = Input.Email,
                     Email = Input.Email,
-                    //CompanyId = Input.CompanyId,
                     StreetAddress = Input.StreetAddress,
                     City = Input.City,
-                    State = Input.State,
                     PostalCode = Input.PostalCode,
                     Name = Input.Name,
+                    SurName = Input.SurName,
                     PhoneNumber = Input.PhoneNumber,
-                    Role = Input.Role
+                    IsMale = Input.IsMale,
                 };
                 var result = await _userManager.CreateAsync(user, Input.Password);
                 if (result.Succeeded)

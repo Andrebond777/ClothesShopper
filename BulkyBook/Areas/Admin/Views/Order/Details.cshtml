@@ -84,20 +84,6 @@
                                 </div>
                             </div>
                             <div class="row my-1">
-                                <div class="col-3">State</div>
-                                <div class="col-9">
-                                    @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
-                                    {
-                                        <input asp-for="OrderHeader.State" type="text" class="form-control" />
-                                        <span asp-validation-for="OrderHeader.State" class="text-danger"></span>
-                                    }
-                                    else
-                                    {
-                                        <input asp-for="OrderHeader.State" type="text" class="form-control" readonly />
-                                    }
-                                </div>
-                            </div>
-                            <div class="row my-1">
                                 <div class="col-3">Zip Code</div>
                                 <div class="col-9">
                                     @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))

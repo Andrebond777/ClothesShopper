@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using BulkyBook.Utility;
 using Microsoft.AspNetCore.Http;
+using System.Linq.Expressions;
 
 namespace BulkyBook.Areas.Customer.Controllers
 {
@@ -27,13 +28,17 @@ namespace BulkyBook.Areas.Customer.Controllers
             _unitOfWork = unitOfWork;
         }
 
-        public IActionResult Index(string categoryName)
+        public IActionResult Index(string categoryName, string searchString)
         {
+            //Expression<Action<string>> ex = s => s.Category.Name == categoryName;
             IEnumerable<Product> productList;
             if (categoryName == null)
                 productList = _unitOfWork.Product.GetAll(includeProperties: "Category");
             else
                 productList = _unitOfWork.Product.GetAll(s => s.Category.Name == categoryName, includeProperties: "Category");
+
+            if(searchString != null)
+                productList = productList.Where(x => x.Title.ToLower().Contains(searchString.ToLower()));
 
             var claimsIdentity = (ClaimsIdentity)User.Identity;
             var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);

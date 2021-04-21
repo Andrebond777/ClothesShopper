@@ -11,11 +11,9 @@ function loadDataTable() {
             "url": "/Admin/Product/GetAll"
         },
         "columns": [
-            { "data": "title", "width": "15%" },
-            { "data": "isbn", "width": "15%" },
-            { "data": "price", "width": "15%" },
-            { "data": "author", "width": "15%" },
-            { "data": "category.name", "width": "15%" },
+            { "data": "title", "width": "25%" },
+            { "data": "price", "width": "25%" },
+            { "data": "category.name", "width": "25%" },
             {
                 "data": "id",
                 "render": function (data) {
@@ -29,7 +27,7 @@ function loadDataTable() {
                                 </a>
                             </div>
                            `;
-                }, "width": "40%"
+                }, "width": "15%"
             }
         ]
     });

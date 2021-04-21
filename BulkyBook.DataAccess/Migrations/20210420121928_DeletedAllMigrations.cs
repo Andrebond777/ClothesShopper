@@ -41,11 +41,12 @@ namespace BulkyBook.DataAccess.Migrations
                     LockoutEnabled = table.Column<bool>(nullable: false),
                     AccessFailedCount = table.Column<int>(nullable: false),
                     Discriminator = table.Column<string>(nullable: false),
-                    Name = table.Column<string>(nullable: true),
                     StreetAddress = table.Column<string>(nullable: true),
                     City = table.Column<string>(nullable: true),
-                    State = table.Column<string>(nullable: true),
-                    PostalCode = table.Column<string>(nullable: true)
+                    PostalCode = table.Column<string>(nullable: true),
+                    IsMale = table.Column<bool>(nullable: true),
+                    Name = table.Column<string>(nullable: true),
+                    SurName = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
                 {
@@ -191,7 +192,6 @@ namespace BulkyBook.DataAccess.Migrations
                     PhoneNumber = table.Column<string>(nullable: false),
                     StreetAddress = table.Column<string>(nullable: false),
                     City = table.Column<string>(nullable: false),
-                    State = table.Column<string>(nullable: false),
                     PostalCode = table.Column<string>(nullable: false),
                     Name = table.Column<string>(nullable: false)
                 },
@@ -214,12 +214,7 @@ namespace BulkyBook.DataAccess.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Title = table.Column<string>(nullable: false),
                     Description = table.Column<string>(nullable: true),
-                    ISBN = table.Column<string>(nullable: false),
-                    Author = table.Column<string>(nullable: false),
-                    ListPrice = table.Column<double>(nullable: false),
                     Price = table.Column<double>(nullable: false),
-                    Price50 = table.Column<double>(nullable: false),
-                    Price100 = table.Column<double>(nullable: false),
                     ImageUrl = table.Column<string>(nullable: true),
                     CategoryId = table.Column<int>(nullable: false)
                 },
