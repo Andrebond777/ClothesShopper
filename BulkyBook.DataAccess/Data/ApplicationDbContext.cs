@@ -19,6 +19,7 @@ namespace BulkyBook.DataAccess.Data
         public DbSet<ShoppingCart> ShoppingCarts { get; set; }
         public DbSet<OrderHeader> OrderHeaders { get; set; }
         public DbSet<OrderDetails> OrderDetails { get; set; }
+        public DbSet<FilePath> FilePaths { get; set; }
     }
 }
 

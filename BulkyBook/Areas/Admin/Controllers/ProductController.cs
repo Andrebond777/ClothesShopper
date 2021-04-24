@@ -33,6 +33,18 @@ namespace BulkyBook.Areas.Admin.Controllers
 
         public async Task<IActionResult> Upsert(int? id)
         {
+            
+            //var product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
+            //if (product == null)
+            //{
+            //    return NotFound();
+            //}
+            //else
+            //{
+            //    product.ImagesUrl.Add(filePath);
+            //    _unitOfWork.SaveChanges();
+            //}
+
             IEnumerable<Category> CatList = await _unitOfWork.Category.GetAllAsync();
             ProductVM productVM = new ProductVM()
             {
@@ -48,7 +60,8 @@ namespace BulkyBook.Areas.Admin.Controllers
                 return View(productVM);
             }
             //this is for edit
-            productVM.Product = _unitOfWork.Product.Get(id.GetValueOrDefault());
+            //var product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
+            productVM.Product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
             if (productVM.Product == null)
             {
                 return NotFound();
@@ -61,30 +74,40 @@ namespace BulkyBook.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Upsert(ProductVM productVM)
         {
+
             if (ModelState.IsValid)
             {
                 string webRootPath = _hostEnvironment.WebRootPath;
                 var files = HttpContext.Request.Form.Files;
                 if (files.Count > 0)
                 {
-                    string fileName = Guid.NewGuid().ToString();
-                    var uploads = Path.Combine(webRootPath, @"images\products");
-                    var extenstion = Path.GetExtension(files[0].FileName);
+                    if (productVM.Product.ImagesUrl == null)
+                    {
+                        productVM.Product.ImagesUrl = new List<FilePath>(files.Count);
+                    }
 
-                    if (productVM.Product.ImageUrl != null)
+                    for (int i = 0; i < productVM.Product.ImagesUrl.Capacity; i++)
                     {
-                        //this is an edit and we need to remove old image
-                        var imagePath = Path.Combine(webRootPath, productVM.Product.ImageUrl.TrimStart('\\'));
-                        if (System.IO.File.Exists(imagePath))
+                        var filePath = new FilePath();
+                        string fileName = Guid.NewGuid().ToString();
+                        var uploads = Path.Combine(webRootPath, @"images\products");
+                        var extenstion = Path.GetExtension(files[i].FileName);
+                        if (filePath.Path != null)
                         {
-                            System.IO.File.Delete(imagePath);
+                            //this is an edit and we need to remove old image
+                            var imagePath = Path.Combine(webRootPath, filePath.Path.TrimStart('\\'));
+                            if (System.IO.File.Exists(imagePath))
+                            {
+                                System.IO.File.Delete(imagePath);
+                            }
+                        } 
+                        using (var filesStreams = new FileStream(Path.Combine(uploads,fileName+extenstion),FileMode.Create))
+                        {
+                            files[i].CopyTo(filesStreams);
                         }
+                        filePath.Path = @"\images\products\" + fileName + extenstion;
+                        productVM.Product.ImagesUrl.Add(filePath);
                     }
-                    using(var filesStreams = new FileStream(Path.Combine(uploads,fileName+extenstion),FileMode.Create))
-                    {
-                        files[0].CopyTo(filesStreams);
-                    }
-                    productVM.Product.ImageUrl = @"\images\products\" + fileName + extenstion;
                 }
                 else
                 {
@@ -92,7 +115,7 @@ namespace BulkyBook.Areas.Admin.Controllers
                     if(productVM.Product.Id != 0)
                     {
                         Product objFromDb = _unitOfWork.Product.Get(productVM.Product.Id);
-                        productVM.Product.ImageUrl = objFromDb.ImageUrl;
+                        productVM.Product.ImagesUrl = objFromDb.ImagesUrl;
                     }
                 }
 
@@ -138,16 +161,20 @@ namespace BulkyBook.Areas.Admin.Controllers
         [HttpDelete]
         public IActionResult Delete(int id)
         {
-            var objFromDb = _unitOfWork.Product.Get(id);
+            var objFromDb = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
             if (objFromDb == null)
             {
                 return Json(new { success = false, message = "Error while deleting" });
             }
             string webRootPath = _hostEnvironment.WebRootPath;
-            var imagePath = Path.Combine(webRootPath, objFromDb.ImageUrl.TrimStart('\\'));
-            if (System.IO.File.Exists(imagePath))
+            for (int i = 0; i < objFromDb.ImagesUrl.Count(); i++)
             {
-                System.IO.File.Delete(imagePath);
+                var imagePath = Path.Combine(webRootPath, objFromDb.ImagesUrl[i].Path.TrimStart('\\'));
+                if (System.IO.File.Exists(imagePath))
+                {
+                    System.IO.File.Delete(imagePath);
+                    _unitOfWork.FilePath.Remove(objFromDb.ImagesUrl[i]);
+                }
             }
             _unitOfWork.Product.Remove(objFromDb);
             _unitOfWork.Save();

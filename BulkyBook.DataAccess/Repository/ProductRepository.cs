@@ -22,9 +22,16 @@ namespace BulkyBook.DataAccess.Repository
             var objFromDb = _db.Products.FirstOrDefault(s => s.Id == product.Id);
             if (objFromDb != null)
             {
-                if (product.ImageUrl != null)
+                //foreach (var url in product.ImagesUrl)
+                //{
+                //    if (url != null)
+                //    {
+                //        objFromDb.ImageUrl = url;
+                //    }
+                //}
+                if (product.ImagesUrl != null)
                 {
-                    objFromDb.ImageUrl = product.ImageUrl;
+                    objFromDb.ImagesUrl = product.ImagesUrl;
                 }
                 objFromDb.Price = product.Price;
                 objFromDb.Title = product.Title;

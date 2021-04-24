@@ -20,6 +20,7 @@ namespace BulkyBook.DataAccess.Repository
             OrderDetails = new OrderDetailsRepository(_db);
             OrderHeader = new OrderHeaderRepository(_db);
             ShoppingCart = new ShoppingCartRepository(_db);
+            FilePath = new FilePathRepository(_db);
         }
 
         public IApplicationUserRepository ApplicationUser { get; private set; }
@@ -29,6 +30,7 @@ namespace BulkyBook.DataAccess.Repository
         public IOrderDetailsRepository OrderDetails { get; private set; }
         public IOrderHeaderRepository OrderHeader { get; private set; }
         public ISP_Call SP_Call { get; private set; }
+        public IFilePathRepository FilePath { get; private set; }
 
         public void Dispose()
         {

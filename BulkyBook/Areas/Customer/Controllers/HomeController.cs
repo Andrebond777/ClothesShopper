@@ -33,9 +33,9 @@ namespace BulkyBook.Areas.Customer.Controllers
             //Expression<Action<string>> ex = s => s.Category.Name == categoryName;
             IEnumerable<Product> productList;
             if (categoryName == null)
-                productList = _unitOfWork.Product.GetAll(includeProperties: "Category");
+                productList = _unitOfWork.Product.GetAll(includeProperties: "Category,ImagesUrl");
             else
-                productList = _unitOfWork.Product.GetAll(s => s.Category.Name == categoryName, includeProperties: "Category");
+                productList = _unitOfWork.Product.GetAll(s => s.Category.Name == categoryName, includeProperties: "Category,ImagesUrl");
 
             if(searchString != null)
                 productList = productList.Where(x => x.Title.ToLower().Contains(searchString.ToLower()));
@@ -58,7 +58,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult Details(int id)
         {
             var productFromDb = _unitOfWork.Product.
-                        GetFirstOrDefault(u => u.Id == id, includeProperties: "Category");
+                        GetFirstOrDefault(u => u.Id == id, "ImagesUrl");
             ShoppingCart cartObj = new ShoppingCart()
             {
                 Product = productFromDb,
@@ -82,7 +82,7 @@ namespace BulkyBook.Areas.Customer.Controllers
 
                 ShoppingCart cartFromDb = _unitOfWork.ShoppingCart.GetFirstOrDefault(
                     u => u.ApplicationUserId == CartObject.ApplicationUserId && u.ProductId == CartObject.ProductId
-                    ,includeProperties:"Product"
+                    ,includeProperties: "Product,ImagesUrl"
                     );
 
                 if (cartFromDb == null)
@@ -109,7 +109,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             else
             {
                 var productFromDb = _unitOfWork.Product.
-                        GetFirstOrDefault(u => u.Id == CartObject.ProductId, includeProperties: "Category");
+                        GetFirstOrDefault(u => u.Id == CartObject.ProductId, includeProperties: "Category,ImagesUrl");
                 ShoppingCart cartObj = new ShoppingCart()
                 {
                     Product = productFromDb,

@@ -14,9 +14,9 @@ namespace BulkyBook.Models
         public string Title { get; set; }
         public string Description { get; set; }
         [Required]
-        [Range(1, 10000)]
+        [Range(1, 10000000)]
         public double Price { get; set; }
-        public string ImageUrl { get; set; }
+        public List<FilePath> ImagesUrl { get; set; }
 
         [Required]
         public int CategoryId { get; set; }

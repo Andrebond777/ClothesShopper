@@ -246,7 +246,7 @@
 
                                 <div class="single-products">
                                     <div class="productinfo text-center">
-                                        <a asp-action="Details" asp-route-id="@product.Id"> <img src="@product.ImageUrl" alt="Фото..." /> </a>  
+                                        <a asp-action="Details" asp-route-id="@product.Id"> <img src="@product.ImagesUrl[0].Path" alt="Фото..." /> </a>  
                                         <h2>$@product.Price.ToString("0.00")</h2>
                                         <p>@product.Title</p>
                                         <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Add to cart</a>

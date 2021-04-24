@@ -25,9 +25,12 @@
                     @foreach (var item in Model.ListCart)
                     {
                         <div class="row">
-                            <div class="d-none d-lg-block col-lg-1 text-center py-2">
-                                <img src="@item.Product.ImageUrl" class="rounded" width="100%" />
-                            </div>
+                            @foreach (var url in item.Product.ImagesUrl)
+                            {
+                                <div class="d-none d-lg-block col-lg-1 text-center py-2">
+                                    <img src="url.Path" class="rounded" width="100%" />
+                                </div>
+                            }
                             <div class="col-12 text-sm-center col-lg-6 text-lg-left">
                                 <h5><strong>@item.Product.Title</strong></h5>
                                 <p><small>@item.Product.Description</small></p>

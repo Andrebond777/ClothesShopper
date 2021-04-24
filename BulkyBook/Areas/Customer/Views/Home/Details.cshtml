@@ -210,7 +210,7 @@
 					<div class="product-details"><!--product-details-->
 						<!--<div class="col-sm-5">
 							<div class="view-product">
-								<img src="@Model.Product.ImageUrl" alt="" />
+								<img src=" //at sign// Model.Product.ImageUrl" alt="" />
 								<h3>ZOOM</h3>
 							</div>
 							<div id="similar-product" class="carousel slide" data-ride="carousel">-->
@@ -259,9 +259,15 @@
                                     data-autoplay="true"
                                     data-loop="true"
                                     data-width="100%">
-                                <img src="@Model.Product.ImageUrl">
-                                <img src="~/images/home/gallery2.jpg">
-                                <img src="~/images/home/gallery3.jpg">
+								@if(Model.Product.ImagesUrl != null)
+                                { 
+									foreach (var url in Model.Product.ImagesUrl)
+									{
+										<img src="url.Path">
+                                    }
+                                }
+                                @*<img src="~/images/home/gallery2.jpg">
+                                <img src="~/images/home/gallery3.jpg">*@
                             </div>
                         </div>
 

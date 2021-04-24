@@ -13,6 +13,7 @@ namespace BulkyBook.DataAccess.Repository.IRepository
         IShoppingCartRepository ShoppingCart { get; }
         IOrderHeaderRepository OrderHeader { get; }
         IOrderDetailsRepository OrderDetails { get; }
+        IFilePathRepository FilePath { get; }
 
         void Save();
     }
