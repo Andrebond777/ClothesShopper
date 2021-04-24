@@ -79,11 +79,11 @@
 	<section>
 		<div class="container">
 			<div class="row">
-				<div class="col-sm-3">
+				<!--<div class="col-sm-3">
 					<div class="left-sidebar">
 						<h2>Category</h2>
-						<div class="panel-group category-products" id="accordian"><!--category-productsr-->
-							<div class="panel panel-default">
+						<div class="panel-group category-products" id="accordian">--><!--category-productsr-->
+							<!--<div class="panel panel-default">
 								<div class="panel-heading">
 									<h4 class="panel-title">
 										<a data-toggle="collapse" data-parent="#accordian" href="#sportswear">
@@ -187,26 +187,11 @@
 									<h4 class="panel-title"><a href="#">Shoes</a></h4>
 								</div>
 							</div>
-						</div><!--/category-products-->
-					
-						<div class="brands_products"><!--brands_products-->
-							<h2>Brands</h2>
-							<div class="brands-name">
-								<ul class="nav nav-pills nav-stacked">
-									<li><a href=""> <span class="pull-right">(50)</span>Acne</a></li>
-									<li><a href=""> <span class="pull-right">(56)</span>Grüne Erde</a></li>
-									<li><a href=""> <span class="pull-right">(27)</span>Albiro</a></li>
-									<li><a href=""> <span class="pull-right">(32)</span>Ronhill</a></li>
-									<li><a href=""> <span class="pull-right">(5)</span>Oddmolly</a></li>
-									<li><a href=""> <span class="pull-right">(9)</span>Boudestijn</a></li>
-									<li><a href=""> <span class="pull-right">(4)</span>Rösch creative culture</a></li>
-								</ul>
-							</div>
-						</div><!--/brands_products-->
-					</div>
-				</div>
+						</div>--><!--/category-products-->
+					<!--</div>
+				</div>-->
 				
-				<div class="col-sm-9 padding-right">
+				<div class="col-sm-12 padding-right">
 					<div class="product-details"><!--product-details-->
 						<!--<div class="col-sm-5">
 							<div class="view-product">
@@ -251,7 +236,7 @@
 					<!-- Fotorama from CDNJS, 19 KB -->
 					<link  href="https://cdnjs.cloudflare.com/ajax/libs/fotorama/4.6.4/fotorama.css" rel="stylesheet">
 
-                        <div class="col-sm-5">
+                        <div class="col-sm-6">
                             <div class="fotorama"
                                     data-nav="thumbs"
                                     data-shuffle="true"
@@ -263,7 +248,7 @@
                                 { 
 									foreach (var url in Model.Product.ImagesUrl)
 									{
-										<img src="url.Path">
+										<img src="@url.Path">
                                     }
                                 }
                                 @*<img src="~/images/home/gallery2.jpg">
@@ -273,7 +258,7 @@
 
 						<form method="post">
 							<input hidden asp-for="ProductId" />
-							<div class="col-sm-7">
+							<div class="col-sm-6">
 								<div class="product-information"><!--/product-information-->
 									<h1>@Model.Product.Title</h1>
                                     <span>

@@ -7,9 +7,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home | E-Shopper</title>
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <title>Brand Y'fn</title>
+    <meta name="description" content="Інтернет-магазин Brand_Y'fn пропонує чоловічий, жіночий та дитячий одяг. Brand_Y'fn для тих, хто шукає зручний комфортний, якісний та оригінальний одяг для себе чи для інших членів своєї сім'ї. Ми пропонуємо цікаві поєднання в одному стилі для всієї сім' ї!">
+    <meta name="author" content="andrebond777">
     @*<title>@ViewData["Title"] - ClothesShop</title>*@
     @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />*@
     @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />*@
@@ -44,21 +44,21 @@
             <div class="container">
                 <div class="row">
                     <div class="col-sm-6">
-                        <div class="contactinfo">
+                        <div class="contactinfo social-icons">
                             <ul class="nav nav-pills">
-                                <li><a href="#"><i class="fa fa-phone"></i> +2 95 01 88 821</a></li>
-                                <li><a href="#"><i class="fa fa-envelope"></i> info@domain.com</a></li>
+                                <li><a href="tel:+380976443016"><i class="fa fa-phone"></i> +38 097 644 30 16</a></li>
+                                <li><a href="tel:+380634370449"><i class="fa fa-phone"></i> +38 063 437 04 49</a></li>
+                                <li><a href="https://instagram.com/brand_yfn?igshid=vo3c7uzv2uze"><i class="fa fa-instagram"></i></a></li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="social-icons pull-right">
                             <ul class="nav">
-                                <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                                @*<li><a href="#"><i class="fa fa-facebook"></i></a></li>
                                 <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                                <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-                                <li><a href="#"><i class="fa fa-dribbble"></i></a></li>
-                                <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                                <li><a href="#"><i class="fa fa-linkedin"></i></a></li>*@
+                                <li><a href="mailto: Brand.yfn.shop@gmail.com"><i class="fa fa-envelope"></i> Brand.yfn.shop@gmail.com</a></li>
                             </ul>
                         </div>
                     </div>
@@ -72,7 +72,7 @@
                 <div class="row">
                     <div class="col-sm-4">
                         <div class="logo pull-left">
-                            <a asp-area="Customer" asp-controller="Home" asp-action="Index"><img src="~/images/home/logo.png" alt="" /></a>
+                            <a asp-area="Customer" asp-controller="Home" asp-action="Index"><img src="~/images/home/logo.png" alt="logo" width="100"/></a>
                         </div>
                         <div class="btn-group pull-right">
                             @*<div class="btn-group">
@@ -101,8 +101,18 @@
                     <div class="col-sm-8">
                         <div class="shop-menu pull-right">
                             <ul class="nav">
-                                <li><a href="#"><i class="fa fa-star"></i> Wishlist</a></li>
-                                <li><a href="checkout.html"><i class="fa fa-crosshairs"></i> Checkout</a></li>
+                                <li>
+                                    <a class="nav-link" asp-area="Admin" asp-controller="Order" asp-action="Index">
+                                        @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
+                                        {
+                                            <span>Керувати замовленнями</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Історія замовлень</span>
+                                        }
+                                    </a>
+                                </li>
                                 @if (HttpContextAccessor.HttpContext.Session.GetInt32(SD.ssShoppingCart) != null)
                                 {
                                     <li style="color:white;">
@@ -110,7 +120,7 @@
                                             @{
                                                 var count = HttpContextAccessor.HttpContext.Session.GetInt32(SD.ssShoppingCart);
                                             }
-                                            <i class="fas fa-shopping-cart"></i> &nbsp; (@count)
+                                            <i class="fas fa-shopping-cart"></i> &nbsp;Кошик покупок (@count)
                                         </a>
                                     </li>
                                 }
@@ -118,7 +128,7 @@
                                 {
                                     <li style="color:white;">
                                         <a href="#" class="nav-link">
-                                            <i class="fas fa-shopping-cart"></i> &nbsp; (0)
+                                            <i class="fas fa-shopping-cart"></i> &nbsp;Кошик покупок (0)
                                         </a>
                                     </li>
                                 }
@@ -146,7 +156,7 @@
                         <div class="mainmenu pull-left">
                             <ul class="nav navbar-nav collapse navbar-collapse">
 
-                                <li><a class="active" asp-area="Customer" asp-controller="Home" asp-action="Index">Home</a></li>
+                                <li><a class="active" asp-area="Customer" asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i></a></li>
                                 @*<li class="dropdown">
                                         <a href="#">Shop<i class="fa fa-angle-down"></i></a>
                                         <ul role="menu" class="sub-menu">
@@ -157,6 +167,9 @@
                                             <li><a href="login.html">Login</a></li>
                                         </ul>
                                     </li>*@
+                                <li><a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-categoryName="Females">Жінки</a></li>
+                                <li><a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-categoryName="Males">Чоловіки</a></li>
+                                <li><a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-categoryName="Kids">Діти</a></li>
                                 @if (User.IsInRole(SD.Role_Admin))
                                 {
                                     <li class="dropdown">
@@ -171,18 +184,6 @@
                                 {
                                     <li><a asp-area="Admin" asp-controller="User" asp-action="Index">Пользователи</a></li>
                                 }
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-area="Admin" asp-controller="Order" asp-action="Index">
-                                        @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
-                                        {
-                                            <span>Manage Order</span>
-                                        }
-                                        else
-                                        {
-                                            <span>Order History</span>
-                                        }
-                                    </a>
-                                </li>
                                 @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
                                 {
                                     <li class="nav-item">
