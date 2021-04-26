@@ -82,7 +82,7 @@ namespace BulkyBook.Areas.Customer.Controllers
 
                 ShoppingCart cartFromDb = _unitOfWork.ShoppingCart.GetFirstOrDefault(
                     u => u.ApplicationUserId == CartObject.ApplicationUserId && u.ProductId == CartObject.ProductId
-                    ,includeProperties: "Product,ImagesUrl"
+                    ,includeProperties: "Product,Product.ImagesUrl"
                     );
 
                 if (cartFromDb == null)
@@ -104,7 +104,7 @@ namespace BulkyBook.Areas.Customer.Controllers
                 //HttpContext.Session.SetObject(SD.ssShoppingCart, CartObject);
                 HttpContext.Session.SetInt32(SD.ssShoppingCart, count);
 
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Details));
             }
             else
             {
@@ -116,9 +116,7 @@ namespace BulkyBook.Areas.Customer.Controllers
                     ProductId = productFromDb.Id
                 };
                 return View(cartObj);
-            }
-
-            
+            }    
         }
 
         public IActionResult Privacy()

@@ -197,11 +197,11 @@
                 <!--</div>
             </div>-->
 
-            <div class="col-sm-9 padding-right">
+            <div class="col-sm-12 padding-right">
                 <div class="features_items">
                     <!--features_items-->
                     <h2 class="title text-center">Товари</h2>
-                    <div class="col-sm-4">
+                    <div class="col-sm-12">
                         <div class="product-image-wrapper">
                             @foreach (var product in Model)
                             {
@@ -228,7 +228,7 @@
                                     </div>
                                 </div>*@
 
-                                <div class="single-products">
+                                <div class="single-products col-sm-3">
                                     <div class="productinfo text-center">
                                         <a asp-action="Details" asp-route-id="@product.Id"> <img src="@product.ImagesUrl[0].Path" alt="Фото..." /> </a>  
                                         <h2>$@product.Price.ToString("0.00")</h2>
