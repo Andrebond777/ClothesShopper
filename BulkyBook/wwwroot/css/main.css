@@ -351,6 +351,7 @@ ul.sub-menu {
 
 #footer {
   background: #F0F0E9;
+  margin-bottom: -60px;
 }
 
 
@@ -1527,7 +1528,8 @@ h2.title {
 **************************/
 
 #do_action {
-  margin-bottom: 50px;
+  margin-bottom: 10px;
+  
 }
 
 .breadcrumbs {
@@ -1694,29 +1696,55 @@ h2.title {
   font-weight: 300;
 }
 
+.total_area {
+	font-size: 17px;
+}
+
+.total_area a {
+	font-size: 17px;
+}
+
 
 #do_action .total_area {
   padding-bottom: 18px !important;
+
 }
 
 #do_action .total_area, #do_action .chose_area {
-  border: 1px solid #E6E4DF;
-  color: #696763;
-  padding: 30px 25px 30px 0;
-  margin-bottom: 80px;
+	border: 1px solid #E6E4DF;
+	color: #696763;
+	padding: 30px 25px 30px 0;
+	margin-bottom: 30px;
+	margin-top: -15px;
 }
 
 .total_area span {
   float: right;
+  color: #FE980F;
+  font-size: 22px;
+  
 }
 
 .total_area ul li {
-  background:#E6E4DF;
-  color: #696763;
-  margin-top: 10px;
-  padding: 7px 20px;
+	background: #E6E4DF;
+	color: #696763;
+	padding: 7px 20px;
 }
 
+.EmptyCart {
+	margin: auto;
+	width: 27%;
+	text-align: center;
+}
+
+.EmptyCart p {
+	color: #FE980F;
+	font-size: 20px;
+}
+
+.EmptyCart a {
+	margin-bottom: 50px;
+}
 
 .user_option label {
   color: #696763;

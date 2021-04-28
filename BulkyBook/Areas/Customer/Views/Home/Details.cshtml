@@ -263,15 +263,15 @@
 									<h1>@Model.Product.Title</h1>
                                     <span>
                                         <span>@Model.Product.Price₴</span>
-                                        <span><input class="form-control-range " asp-for="Count" /></span>
-                                        <button type="button" class="btn btn-fefault cart">
+                                        <span><input class="form-control-range" min="1" max="999" asp-for="Count" /></span>
+                                        <button type="submit" class="btn btn-fefault cart" @*value="Add to Cart"*@>
                                             <i class="fa fa-shopping-cart"></i>
                                             Додати в кошик
                                         </button>
                                     </span>
-									<div class="col-12 col-md-6 pb-1">
+									@*<div class="col-12 col-md-6 pb-1">
 										<button type="submit" value="Add to Cart" class="btn btn-primary btn-square btn-lg form-control" style="height:50px;">Add to Cart</button>
-									</div>
+									</div>*@
 									<p><b>Availability:</b> In Stock</p>
 									<p><b>Condition:</b> New</p>
 									<p><b>Brand:</b> E-SHOPPER</p>

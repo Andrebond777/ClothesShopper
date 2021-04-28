@@ -52,22 +52,20 @@ namespace BulkyBook.Areas.Customer.Controllers
                 OrderHeader = new Models.OrderHeader(),
                 ListCart = _unitOfWork.ShoppingCart.GetAll(u=>u.ApplicationUserId==claim.Value, includeProperties: "Product,Product.ImagesUrl")
             };
-            ShoppingCartVM.OrderHeader.OrderTotal = 0;
             ShoppingCartVM.OrderHeader.ApplicationUser = _unitOfWork.ApplicationUser
                                                         .GetFirstOrDefault(u => u.Id == claim.Value);
-
-            foreach(var list in ShoppingCartVM.ListCart)
+            ShoppingCartVM.OrderHeader.OrderTotal = 0;
+            foreach (var list in ShoppingCartVM.ListCart)
             {
-                ShoppingCartVM.OrderHeader.OrderTotal += (list.Product.Price);
-                list.Product.Description = SD.ConvertToRawHtml(list.Product.Description);
-                if(list.Product.Description.Length>100)
-                {
-                    list.Product.Description = list.Product.Description.Substring(0, 99) + "...";
-                }
+                ShoppingCartVM.OrderHeader.OrderTotal += (list.Product.Price * list.Count);
             }
 
+            foreach (var prod in ShoppingCartVM.ListCart)
+            {
+                prod.OneTypeTotal += prod.Product.Price * prod.Count;
+            }
 
-            return View(ShoppingCartVM);
+                return View(ShoppingCartVM);
         }
 
         [HttpPost]
@@ -113,7 +111,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult Minus(int cartId)
         {
             var cart = _unitOfWork.ShoppingCart.GetFirstOrDefault
-                            (c => c.Id == cartId, includeProperties: "Product,ImagesUrl");
+                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl");
 
             if (cart.Count == 1)
             {
