@@ -1,5 +1,5 @@
 ﻿@model BulkyBook.Models.ViewModels.ShoppingCartVM
-@*@using Microsoft.Extensions.Options*@
+@using Microsoft.Extensions.Options
 
 <form method="post">
     @*@Html.AntiForgeryToken()*@
@@ -109,27 +109,27 @@
                             @{
                                 var OrderTotalForStripe = Model.OrderHeader.OrderTotal * 100;
                             }
-                                <button @*asp-action="SummaryPost"*@ type="submit" value="Place Order" class="btn btn-primary form-control">Place Order</button>
-                                <a asp-action="SummaryPost" class="btn btn-outline-info btn-sm">Back to Cart</a>
+                                <button type="submit" value="Place Order" class="btn btn-primary form-control">Place Order</button>
+                                <a asp-action="SummaryPost" class="btn btn-outline-info btn-sm">Proceed</a>
                         </div>
                         
                     </div>
                 </div>
 
-                <div class="shopper-informations">
+                <!--<div class="shopper-informations">
 				<div class="row">
 					<div class="col-sm-0">
-						<div class="shopper-info">
+						<div class="shopper-info">-->
 							@*<p>Shopper Information</p>*@
-							<form>
+							<!--<form>-->
 								@*<input type="text" placeholder="Display Name">
 								<input type="text" placeholder="User Name">
 								<input type="password" placeholder="Password">
 								<input type="password" placeholder="Confirm password">*@
-							</form>
+							<!--</form>-->
 							@*<a class="btn btn-primary" href="">Get Quotes</a>
 							<a class="btn btn-primary" href="">Continue</a>*@
-						</div>
+						<!--</div>
 					</div>
 					<div class="col-sm-5 clearfix">
 						<div class="bill-to">
@@ -145,7 +145,7 @@
 									<input type="text" placeholder="Address 1 *">
 									<input type="text" placeholder="Address 2">
 								</form>
-							</div>
+							</div>-->
 							@*<div class="form-two">
 								<form>
 									<input type="text" placeholder="Zip / Postal Code *">
@@ -177,8 +177,8 @@
 									<input type="text" placeholder="Fax">
 								</form>
 							</div>*@
-						</div>
-					</div>
+						<!--</div>
+					</div>-->
 					@*<div class="col-sm-4">
 						<div class="order-message">
 							<p>Shipping Order</p>
@@ -214,7 +214,7 @@
                         </table>
                         </div>
                         </section>*@
-				</div>
+				<!--</div>
 			</div>
 			<div class="review-payment">
 				<h2>Товари з кошика</h2>
@@ -263,7 +263,7 @@
                             </tbody>
                         </table>
                     </div>
-                    </section>
+                    </section>-->
             </div>
         </div>
     </div>

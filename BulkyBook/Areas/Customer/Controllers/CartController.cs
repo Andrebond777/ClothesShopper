@@ -56,12 +56,8 @@ namespace BulkyBook.Areas.Customer.Controllers
             foreach (var list in ShoppingCartVM.ListCart)
             {
                 ShoppingCartVM.OrderHeader.OrderTotal += (list.Product.Price * list.Count);
+                list.OneTypeTotal = (list.Product.Price * list.Count);
             }
-
-            //foreach (var prod in ShoppingCartVM.ListCart)
-            //{
-            //    prod.OneTypeTotal += prod.Product.Price * prod.Count;
-            //}
 
                 return View(ShoppingCartVM);
         }
@@ -206,6 +202,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             foreach (var list in ShoppingCartVM.ListCart)
             {
                 ShoppingCartVM.OrderHeader.OrderTotal += (list.Product.Price * list.Count);
+                list.OneTypeTotal = (list.Product.Price * list.Count);
             }
             ShoppingCartVM.OrderHeader.Name = ShoppingCartVM.OrderHeader.ApplicationUser.Name;
             ShoppingCartVM.OrderHeader.PhoneNumber = ShoppingCartVM.OrderHeader.ApplicationUser.PhoneNumber;
@@ -215,10 +212,10 @@ namespace BulkyBook.Areas.Customer.Controllers
             return View(ShoppingCartVM);
         }
 
-        //[HttpPost]
-        //[ActionName("Summary")]
+        [HttpPost]
+        [ActionName("Summary")]
         //[AutoValidateAntiforgeryToken]
-        public IActionResult SummaryPost()
+        public IActionResult SummaryPost(string stripeToken)
         {
             var claimsIdentity = (ClaimsIdentity)User.Identity;
             var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);
