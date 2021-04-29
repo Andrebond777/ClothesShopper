@@ -48,38 +48,38 @@ namespace BulkyBook.Areas.Admin.Controllers
         {
             OrderHeader orderHeader = _unitOfWork.OrderHeader.GetFirstOrDefault(u => u.Id == OrderVM.OrderHeader.Id,
                                                 includeProperties: "ApplicationUser");
-            if(stripeToken!=null)
-            {
-                //process the payment
-                var options = new ChargeCreateOptions
-                {
-                    Amount = Convert.ToInt32(orderHeader.OrderTotal*100),
-                    Currency = "usd",
-                    Description = "Order ID : " + orderHeader.Id,
-                    Source = stripeToken
-                };
+            //if(stripeToken!=null)
+            //{
+            //    //process the payment
+            //    var options = new ChargeCreateOptions
+            //    {
+            //        Amount = Convert.ToInt32(orderHeader.OrderTotal*100),
+            //        Currency = "usd",
+            //        Description = "Order ID : " + orderHeader.Id,
+            //        Source = stripeToken
+            //    };
 
-                var service = new ChargeService();
-                Charge charge = service.Create(options);
+            //    var service = new ChargeService();
+            //    Charge charge = service.Create(options);
 
-                if (charge.Id == null)
-                {
-                    orderHeader.PaymentStatus = SD.PaymentStatusRejected;
-                }
-                else
-                {
-                    orderHeader.TransactionId = charge.Id;
-                }
-                if (charge.Status.ToLower() == "succeeded")
-                {
-                    orderHeader.PaymentStatus = SD.PaymentStatusApproved;
+            //    if (charge.Id == null)
+            //    {
+            //        orderHeader.PaymentStatus = SD.PaymentStatusRejected;
+            //    }
+            //    else
+            //    {
+            //        //orderHeader.TransactionId = charge.Id;
+            //    }
+            //    if (charge.Status.ToLower() == "succeeded")
+            //    {
+            //        orderHeader.PaymentStatus = SD.PaymentStatusApproved;
                    
-                    orderHeader.PaymentDate = DateTime.Now;
-                }
+            //        orderHeader.PaymentDate = DateTime.Now;
+            //    }
 
-                _unitOfWork.Save();
+            //    _unitOfWork.Save();
                 
-            }
+            //}
             return RedirectToAction("Details", "Order", new { id = orderHeader.Id });
         }
 
@@ -98,8 +98,6 @@ namespace BulkyBook.Areas.Admin.Controllers
         public IActionResult ShipOrder()
         {
             OrderHeader orderHeader = _unitOfWork.OrderHeader.GetFirstOrDefault(u => u.Id == OrderVM.OrderHeader.Id);
-            orderHeader.TrackingNumber = OrderVM.OrderHeader.TrackingNumber;
-            orderHeader.Carrier = OrderVM.OrderHeader.Carrier;
             orderHeader.OrderStatus = SD.StatusShipped;
             orderHeader.ShippingDate = DateTime.Now;
             
@@ -113,15 +111,15 @@ namespace BulkyBook.Areas.Admin.Controllers
             OrderHeader orderHeader = _unitOfWork.OrderHeader.GetFirstOrDefault(u => u.Id == id);
             if (orderHeader.PaymentStatus == SD.StatusApproved)
             {
-                var options = new RefundCreateOptions
-                {
-                    Amount = Convert.ToInt32(orderHeader.OrderTotal * 100),
-                    Reason = RefundReasons.RequestedByCustomer,
-                    Charge = orderHeader.TransactionId
+                //var options = new RefundCreateOptions
+                //{
+                //    Amount = Convert.ToInt32(orderHeader.OrderTotal * 100),
+                //    Reason = RefundReasons.RequestedByCustomer,
+                //    Charge = orderHeader.TransactionId
 
-                };
-                var service = new RefundService();
-                Refund refund = service.Create(options);
+                //};
+                //var service = new RefundService();
+                //Refund refund = service.Create(options);
 
                 orderHeader.OrderStatus = SD.StatusRefunded;
                 orderHeader.PaymentStatus = SD.StatusRefunded;
@@ -129,7 +127,6 @@ namespace BulkyBook.Areas.Admin.Controllers
             else
             {
                 orderHeader.OrderStatus = SD.StatusCancelled;
-                orderHeader.PaymentStatus = SD.StatusCancelled;
             }
 
             _unitOfWork.Save();
@@ -143,15 +140,8 @@ namespace BulkyBook.Areas.Admin.Controllers
             orderHEaderFromDb.PhoneNumber = OrderVM.OrderHeader.PhoneNumber;
             orderHEaderFromDb.StreetAddress = OrderVM.OrderHeader.StreetAddress;
             orderHEaderFromDb.City = OrderVM.OrderHeader.City;
-            orderHEaderFromDb.PostalCode = OrderVM.OrderHeader.PostalCode;
-            if (OrderVM.OrderHeader.Carrier != null)
-            {
-                orderHEaderFromDb.Carrier = OrderVM.OrderHeader.Carrier;
-            }
-            if (OrderVM.OrderHeader.TrackingNumber != null)
-            {
-                orderHEaderFromDb.TrackingNumber = OrderVM.OrderHeader.TrackingNumber;
-            }
+            orderHEaderFromDb.SelfPickup = OrderVM.OrderHeader.SelfPickup;
+            orderHEaderFromDb.Comment = OrderVM.OrderHeader.Comment;
 
             _unitOfWork.Save();
             TempData["Error"] = "Order Details Updated Successfully.";

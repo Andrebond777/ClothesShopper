@@ -11,7 +11,7 @@
     <meta name="description" content="Інтернет-магазин Brand_Y'fn пропонує чоловічий, жіночий та дитячий одяг. Brand_Y'fn для тих, хто шукає зручний комфортний, якісний та оригінальний одяг для себе чи для інших членів своєї сім'ї. Ми пропонуємо цікаві поєднання в одному стилі для всієї сім' ї!">
     <meta name="author" content="andrebond777">
     @*<title>@ViewData["Title"] - ClothesShop</title>*@
-    @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />*@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />*@
     <link href="~/css/bootstrap.min.css" rel="stylesheet">
     <link href="~/css/font-awesome.min.css" rel="stylesheet">
@@ -167,9 +167,9 @@
                                             <li><a href="login.html">Login</a></li>
                                         </ul>
                                     </li>*@
-                                <li><a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-categoryName="Females">Жінки</a></li>
-                                <li><a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-categoryName="Males">Чоловіки</a></li>
-                                <li><a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-categoryName="Kids">Діти</a></li>
+                                <li><a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-categoryName="Жінки">Жінки</a></li>
+                                <li><a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-categoryName="Чоловіки">Чоловіки</a></li>
+                                <li><a asp-area="Customer" asp-controller="Home" asp-action="Index" asp-route-categoryName="Діти">Діти</a></li>
                                 @if (User.IsInRole(SD.Role_Admin))
                                 {
                                     <li class="dropdown">
@@ -183,12 +183,6 @@
                                 @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
                                 {
                                     <li><a asp-area="Admin" asp-controller="User" asp-action="Index">Пользователи</a></li>
-                                }
-                                @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
-                                {
-                                    <li class="nav-item">
-                                        <a class="nav-link" asp-area="Admin" asp-controller="BrainTree" asp-action="Index">BrainTree</a>
-                                    </li>
                                 }
                             </ul>
                         </div>

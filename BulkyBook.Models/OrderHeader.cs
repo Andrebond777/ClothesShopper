@@ -21,25 +21,17 @@ namespace BulkyBook.Models
         public DateTime ShippingDate { get; set; }
         [Required]
         public Double OrderTotal { get; set; }
-        public string TrackingNumber { get; set; }
-        public string Carrier { get; set; }
         public string OrderStatus { get; set; }
         public string PaymentStatus { get; set; }
         public DateTime PaymentDate { get; set; }
-        public DateTime PaymentDueDate { get; set; }
-        public string TransactionId { get; set; }
-
+        public string City { get; set; }
+        public string StreetAddress { get; set; }
+        public string Comment { get; set; }
         [Required]
         public string PhoneNumber { get; set; }
         [Required]
-        public string StreetAddress { get; set; }
-        [Required]
-        public string City { get; set; }
-        [Required]
-        public string PostalCode { get; set; }
-        [Required]
         public string Name { get; set; }
-
-
+        [Required]
+        public bool SelfPickup { get; set; }
     }
 }
