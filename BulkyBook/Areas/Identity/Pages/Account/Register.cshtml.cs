@@ -80,15 +80,12 @@ namespace BulkyBook.Areas.Identity.Pages.Account
             
             public string StreetAddress { get; set; }
             public string City { get; set; }
-            public string PostalCode { get; set; }
             public string PhoneNumber { get; set; }
             public bool IsMale { get; set; }
 
             [Required]
             public string Name { get; set; }
             public string Role { get; set; }
-            [Required]
-            public string SurName { get; set; }
 
             public IEnumerable<SelectListItem> CompanyList { get; set; }
             public IEnumerable<SelectListItem> RoleList { get; set; }
@@ -123,9 +120,7 @@ namespace BulkyBook.Areas.Identity.Pages.Account
                     Email = Input.Email,
                     StreetAddress = Input.StreetAddress,
                     City = Input.City,
-                    PostalCode = Input.PostalCode,
                     Name = Input.Name,
-                    SurName = Input.SurName,
                     PhoneNumber = Input.PhoneNumber,
                     IsMale = Input.IsMale,
                 };

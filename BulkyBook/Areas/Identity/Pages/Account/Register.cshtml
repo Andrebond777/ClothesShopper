@@ -6,11 +6,12 @@
 }
 
     @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />*@
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+
+    @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/css/site.css" />*@
    
 
-<div class="py-4">
+<div class="py-4 registration">
     <div asp-validation-summary="All" class="text-danger"></div>
     <div class="row form-group">
         <div class="col-8 offset-2">
@@ -20,67 +21,62 @@
                         <h3 class="col-12 text-success text-center py-4">
                             @if (User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Employee))
                             {
-                    <strong>Register an User Account</strong> }
+                            <strong>Реєстрація нового аккаунта</strong> 
+                            }
                 else
                 {
-                    <strong>Sign Up</strong>}
+                    <strong>Реєстрація</strong>}
                         </h3>
                         <hr />
                         <div class="py-2">
-                            <input asp-for="Input.Name" placeholder="Name" class="form-control" />
+                            <input asp-for="Input.Name" placeholder="Ім'я та прізвище" class="form-control" />
                             <span asp-validation-for="Input.Name" class="text-danger"></span>
-                        </div>
-                        <div class="py-2">
-                            <input asp-for="Input.SurName" placeholder="SurName" class="form-control" />
-                            <span asp-validation-for="Input.SurName" class="text-danger"></span>
-                        </div>
-                        <div class="form-row py-2">
-                            <div class="col">
-                                <input asp-for="Input.PostalCode" placeholder="Postal Code" class="form-control" />
-                                <span asp-validation-for="Input.PostalCode" class="text-danger"></span>
-                            </div>
                         </div>
                         <div class="py-2 input-group">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"></span>
                             </div>
-                            <input asp-for="Input.PhoneNumber" type="text" placeholder="Phone Number" class="form-control" />
+                            <input asp-for="Input.PhoneNumber" type="text" placeholder="Номер телефону" class="form-control" />
                             <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
                         </div>
-                        <div class="py-2">
+                        @*<div class="py-2">
                             <input asp-for="Input.StreetAddress" placeholder="Street Address" class="form-control" />
                             <span asp-validation-for="Input.StreetAddress" class="text-danger"></span>
                         </div>
                         <div class="py-2">
                             <input asp-for="Input.City" placeholder="City" class="form-control" />
                             <span asp-validation-for="Input.City" class="text-danger"></span>
-                        </div>
+                        </div>*@
                         <div class="py-2">
                             <input asp-for="Input.Email" type="email" placeholder="Email" class="form-control" />
                             <span asp-validation-for="Input.Email" class="text-danger"></span>
                         </div>
                         <div class="form-row py-2">
                             <div class="col">
-                                <input asp-for="Input.Password" type="password" placeholder="Password" class="form-control" />
+                                <input asp-for="Input.Password" type="password" placeholder="Пароль" class="form-control" />
                                 <span asp-validation-for="Input.Password" class="text-danger"></span>
                             </div>
                             <div class="col">
-                                <input asp-for="Input.ConfirmPassword" type="password" placeholder="Confirm Password" class="form-control" />
+                                <input asp-for="Input.ConfirmPassword" type="password" placeholder="Підтвердити Пароль" class="form-control" />
                                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
                             </div>
                         </div>
 
-                        <div class="py-2">
+                        <!--<div class="py-2">-->
                             @*<div class="form-group form-check">
                                 <label class="form-check-label">
                                     <input class="form-check-input" asp-for="Input.IsMale" /> @Html.DisplayNameFor(model => model.Input.IsMale)
                                 </label>
                             </div>*@
-                            <input name="Input.IsMale" type="radio" value="false" />
-                            <span>Жінка</span> <br />
-                            <input name="Input.IsMale" type="radio" value="true" />
-                            <span>Чоловік</span> <br />     
-                        </div>
+                            <!--<strong>Я:</strong>
+                                
+                                    <input name="Input.IsMale" type="radio" value="false" />
+                                    <span>Жінка</span> <br />
+                            <span class="inline">
+                                    <input name="Input.IsMale" type="radio" value="true" />
+                                    <span>Чоловік</span> <br />
+                                </span>
+                        </div>-->
                         @if (User.IsInRole(SD.Role_Admin))
                         {
                     <div class="form-group">
@@ -89,7 +85,7 @@
                                            "-Please select a role", new { @class = "form-control" })
                     </div>}
                         <div class="py-2">
-                            <button type="submit" class="btn btn-success form-control">Register</button>
+                            <button type="submit" class="btn btn-success form-control">Зареєструватись</button>
                         </div>
                     </form>
 
@@ -97,7 +93,7 @@
                     {
                 <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
                     <p>
-                        By clicking <em>Register</em> you agree to our <a href="" target="_blank"> terms of service </a>
+                        Натискаючи <em>Зареєструватись</em>Ви погоджуєтесь з нашими <a href="" target="_blank"> умовами </a>
                     </p>
                     <hr />
 

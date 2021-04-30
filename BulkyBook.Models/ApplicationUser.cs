@@ -11,12 +11,9 @@ namespace BulkyBook.Models
     {
         public string StreetAddress { get; set; }
         public string City { get; set; }
-        public string PostalCode { get; set; }
         public bool IsMale { get; set; }
         [Required]
         public string Name { get; set; }
-        [Required]
-        public string SurName { get; set; }
 
         [NotMapped]
         public string Role { get; set; }

@@ -5,10 +5,11 @@
     ViewData["Title"] = "Log in";
 }
 
+<div class="login_form">
     <div id="logreg-forms">
 
         <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-            <h1 class="h3 mb-3 font-weight-normal text-primary" style="text-align:center;">Sign In</h1>
+            <h1 class="h3 mb-3 font-weight-normal" style="text-align:center;">Вхід за допомогою:</h1>
             <div class="social-login pb-0 mb-0">
                 @foreach (var provider in Model.ExternalLogins)
                 {
@@ -48,25 +49,28 @@
 
             @if (Model.ExternalLogins?.Count > 0)
             {
-                <p style="text-align:center"> OR </p>
+                <p style="text-align:center"> АБО </p>
             }
 
             <input asp-for="Input.Email" placeholder="Email..." type="email" class="mb-1 form-control" />
-            <input asp-for="Input.Password" placeholder="Password..." type="password" class="form-control" />
-            <button type="submit" class="btn btn-success btn-block"><i class="fas fa-sign-in-alt"></i> Sign in</button>
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+            <input asp-for="Input.Password" placeholder="Пароль..." type="password" class="form-control" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+            <button type="submit" class="btn btn-success btn-block"><i class="fas fa-sign-in-alt"></i> Увійти</button>
 
-            <a id="forgot-password" asp-page="./ForgotPassword" class="pb-2 text-info">Forgot your password?</a>
+            <a id="forgot-password" asp-page="./ForgotPassword" class="pb-2 btn-link">Забули пароль?</a>
 
-            <button type="submit" asp-page-handler="SendVerificationEmail" class="btn-link text-info"
+            <button type="submit" asp-page-handler="SendVerificationEmail" class="btn-link"
                     style="padding:0px;margin:0px;border:0px">
-                Resend email confirmation
+                <div>Відіслати підтвердження на email</div>
             </button>
-            <div asp-validation-summary="All" class="text-danger"></div>
+            @*<div asp-validation-summary="All" class="text-danger"></div>*@
             <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl"
-               class="btn btn-primary text-white"><i class="fas fa-user-plus"></i> Register as a new user</a>
+               class="btn btn-primary text-white"><i id="user_plus" class="fas fa-user-plus"></i><span> Зареєструватися</span></a>
         </form>
 
     </div>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

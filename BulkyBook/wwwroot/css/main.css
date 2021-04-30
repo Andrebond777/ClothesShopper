@@ -63,12 +63,63 @@ a#scrollUp i{
 }
 
 
+.login_form {
+	margin-top: -90px;
+	margin-bottom: -20px;
+}
+
+/*.login_form h1 {
+	color: #FE980F;
+}*/
+
+.login_form #forgot-password {
+	color: #3c589c;
+}
+
+.login_form.btn-link {
+	color: #3c589c;
+}
+
+.login_form div {
+	color: #3c589c;
+}
+
+.align_center div {
+	margin: auto;
+}
+
+.forgot_pass_confirmation h1 {
+	color: #FE980F;
+}
+
+.registration {
+	margin-top: -40px;
+}
+
+.login_form p {
+	margin-top: -30px;
+}
+
+.login_form span {
+	color: #3c589c;
+}
+
+#user_plus {
+	color: #3c589c;
+}
+
+.inline {
+	display: inline;
+}
+
+/*.registration strong {
+	padding-top: -40px;
+}*/
 /*************************
 *******Header CSS******
 **************************/
-
 .header_top {
-  background: none repeat scroll 0 0 #F0F0E9;
+	background: none repeat scroll 0 0 #F0F0E9;
 }
 
 .contactinfo ul li:first-child{

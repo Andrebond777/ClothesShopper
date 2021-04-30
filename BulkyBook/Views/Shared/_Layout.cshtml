@@ -58,6 +58,7 @@
                                 @*<li><a href="#"><i class="fa fa-facebook"></i></a></li>
                                     <li><a href="#"><i class="fa fa-twitter"></i></a></li>
                                     <li><a href="#"><i class="fa fa-linkedin"></i></a></li>*@
+                                <li><a href="https://goo.gl/maps/TqMvW5ubCA2PJgZs7" target="_blank"><i class="fa fa-map-marker"></i> Ірпінь, вул. Українська, 48а</a></li>
                                 <li><a href="mailto: Brand.yfn.shop@gmail.com"><i class="fa fa-envelope"></i> Brand.yfn.shop@gmail.com</a></li>
                             </ul>
                         </div>
@@ -173,16 +174,16 @@
                                 @if (User.IsInRole(SD.Role_Admin))
                                 {
                                     <li class="dropdown">
-                                        <a href="#">Content Management<i class="fa fa-angle-down"></i></a>
+                                        <a href="#">Налаштування<i class="fa fa-angle-down"></i></a>
                                         <ul role="menu" class="sub-menu">
-                                            <li><a asp-area="Admin" asp-controller="Category" asp-action="Index">Category</a></li>
-                                            <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Product</a></li>
+                                            <li><a asp-area="Admin" asp-controller="Category" asp-action="Index">Категорії</a></li>
+                                            <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Продукти</a></li>
+                                            @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
+                                            {
+                                                <li><a asp-area="Admin" asp-controller="User" asp-action="Index">Користувачі</a></li>
+                                            }
                                         </ul>
                                     </li>
-                                }
-                                @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
-                                {
-                                    <li><a asp-area="Admin" asp-controller="User" asp-action="Index">Пользователи</a></li>
                                 }
                             </ul>
                         </div>
