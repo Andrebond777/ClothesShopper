@@ -90,8 +90,7 @@ namespace BulkyBook.Areas.Customer.Controllers
 
                 ShoppingCart cartFromDb = _unitOfWork.ShoppingCart.GetFirstOrDefault(
                     u => u.ApplicationUserId == CartObject.ApplicationUserId && u.ProductId == CartObject.ProductId
-                    , includeProperties: "Product,Product.ImagesUrl"
-                    );
+                    , includeProperties: "Product,Product.ImagesUrl");
 
                 if (cartFromDb == null)
                 {
@@ -113,6 +112,62 @@ namespace BulkyBook.Areas.Customer.Controllers
                 HttpContext.Session.SetInt32(SD.ssShoppingCart, count);
 
                 return RedirectToAction(nameof(Details));
+            }
+            else
+            {
+                var productFromDb = _unitOfWork.Product.
+                        GetFirstOrDefault(u => u.Id == CartObject.ProductId, includeProperties: "Category,ImagesUrl");
+                ShoppingCart cartObj = new ShoppingCart()
+                {
+                    Product = productFromDb,
+                    ProductId = productFromDb.Id
+                };
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        public IActionResult AddToCartFromIndex(int id)
+        {
+            var prodFromDb = _unitOfWork.Product.
+                        GetFirstOrDefault(u => u.Id == id, "ImagesUrl");
+            ShoppingCart CartObject = new ShoppingCart()
+            {
+                Product = prodFromDb,
+                ProductId = prodFromDb.Id
+            };
+
+            CartObject.Id = 0;
+            if (ModelState.IsValid)
+            {
+                //then we will add to cart
+                var claimsIdentity = (ClaimsIdentity)User.Identity;
+                var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);
+                CartObject.ApplicationUserId = claim.Value;
+
+                ShoppingCart cartFromDb = _unitOfWork.ShoppingCart.GetFirstOrDefault(
+                    u => u.ApplicationUserId == CartObject.ApplicationUserId && u.ProductId == CartObject.ProductId
+                    , includeProperties: "Product,Product.ImagesUrl");
+
+                if (cartFromDb == null)
+                {
+                    //no records exists in database for that product for that user
+                    _unitOfWork.ShoppingCart.Add(CartObject);
+                }
+                else
+                {
+                    cartFromDb.Count += CartObject.Count;
+                    //_unitOfWork.ShoppingCart.Update(cartFromDb);
+                }
+                _unitOfWork.Save();
+
+                var count = _unitOfWork.ShoppingCart
+                    .GetAll(c => c.ApplicationUserId == CartObject.ApplicationUserId)
+                    .ToList().Count();
+
+                //HttpContext.Session.SetObject(SD.ssShoppingCart, CartObject);
+                HttpContext.Session.SetInt32(SD.ssShoppingCart, count);
+
+                return RedirectToAction(nameof(Index));
             }
             else
             {

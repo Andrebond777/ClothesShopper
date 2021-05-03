@@ -196,6 +196,9 @@ namespace BulkyBook.Areas.Customer.Controllers
                                                             includeProperties: "Product,Product.ImagesUrl")
             };
 
+            if (!ShoppingCartVM.ListCart.Any())
+                return RedirectToAction(nameof(Index));
+
             ShoppingCartVM.OrderHeader.ApplicationUser = _unitOfWork.ApplicationUser
                                                             .GetFirstOrDefault(c => c.Id == claim.Value);
 

@@ -10,7 +10,7 @@
                         <table class="table table-condensed">
                             <thead>
                                 <tr class="cart_menu">
-                                    <td class="image">Товар</td>
+                                    <td class="image">Фото</td>
                                     <td class="description">Назва</td>
                                     <td class="price">Ціна</td>
                                     <td class="quantity">Кількість</td>
@@ -25,11 +25,11 @@
                                         <td class="cart_product">
                                             <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Product.Id"><img src="@item.Product.ImagesUrl[0].Path" alt="Фото..." width="100"></a>
                                         </td>
-                                        <td class="cart_description">
+                                        <td class="cart_description text-center">
                                             <h4><a asp-controller="Home" asp-action="Details" asp-route-id="@item.Product.Id">@item.Product.Title</a></h4>
                                         </td>
                                         <td class="cart_price">
-                                            <p>@item.Product.Price₴</p>
+                                            <p>@item.Product.Price грн</p>
                                         </td>
                                         <td class="cart_quantity">
                                             <div class="cart_quantity_button">
@@ -39,7 +39,7 @@
                                             </div>
                                         </td>
                                         <td class="cart_total">
-                                            <p class="cart_total_price">@item.OneTypeTotal₴</p>
+                                            <p class="cart_total_price"><b>@item.OneTypeTotal</b> грн</p>
                                         </td>
                                         <td class="cart_delete">
                                             <a class="cart_quantity_delete" asp-action="remove" asp-route-cartId="@item.Id"><i class="fa fa-times"></i></a>
@@ -60,11 +60,13 @@
                     </div>*@
                     <div class="row">
                         <div class="col-sm-12">
-                            <div class="total_area col-sm-3 pull-right" >
+                            <div class="total_area col-sm-5" >
                                 <ul>
-                                    <li>Всього <span><b>@Model.OrderHeader.OrderTotal₴</b></span></li>
+                                    <li>Всього <span><b>@Model.OrderHeader.OrderTotal</b> грн</span></li>
                                 </ul>
-                                <a class="btn btn-default check_out pull-right" asp-area="Customer" asp-controller="Cart" asp-action="Summary">Продовжити</a>
+                                <div class="text-center">
+                                <a  class="btn btn-default check_out" asp-area="Customer" asp-controller="Cart" asp-action="Summary">Продовжити</a>
+                                </div>
                             </div>
                         </div>
                     </div>

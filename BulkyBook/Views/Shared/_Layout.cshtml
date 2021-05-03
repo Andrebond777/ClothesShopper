@@ -177,7 +177,7 @@
                                         <a href="#">Налаштування<i class="fa fa-angle-down"></i></a>
                                         <ul role="menu" class="sub-menu">
                                             <li><a asp-area="Admin" asp-controller="Category" asp-action="Index">Категорії</a></li>
-                                            <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Продукти</a></li>
+                                            <li><a asp-area="Admin" asp-controller="Product" asp-action="Index">Товари</a></li>
                                             @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
                                             {
                                                 <li><a asp-area="Admin" asp-controller="User" asp-action="Index">Користувачі</a></li>
