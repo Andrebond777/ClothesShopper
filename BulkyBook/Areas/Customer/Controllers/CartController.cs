@@ -134,6 +134,17 @@ namespace BulkyBook.Areas.Customer.Controllers
                 _unitOfWork.Save();
                 HttpContext.Session.SetInt32(SD.ssShoppingCart, cnt - 1);
             
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Clear(ShoppingCartVM cartVM)
+        {
+            foreach (var cart in cartVM.ListCart)
+            {
+                _unitOfWork.ShoppingCart.Remove(cart);
+            }
+            _unitOfWork.Save();
+            HttpContext.Session.SetInt32(SD.ssShoppingCart, 0);
 
             return RedirectToAction(nameof(Index));
         }

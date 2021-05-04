@@ -11,7 +11,7 @@
     <meta name="description" content="Інтернет-магазин Brand_Y'fn пропонує чоловічий, жіночий та дитячий одяг. Brand_Y'fn для тих, хто шукає зручний комфортний, якісний та оригінальний одяг для себе чи для інших членів своєї сім'ї. Ми пропонуємо цікаві поєднання в одному стилі для всієї сім' ї!">
     <meta name="author" content="andrebond777">
     @*<title>@ViewData["Title"] - ClothesShop</title>*@
-    @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />*@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />*@
     <link href="~/css/bootstrap.min.css" rel="stylesheet">
     <link href="~/css/font-awesome.min.css" rel="stylesheet">
@@ -48,18 +48,15 @@
                             <ul class="nav nav-pills">
                                 <li><a href="tel:+380976443016"><i class="fa fa-phone"></i> +38 097 644 30 16</a></li>
                                 <li><a href="tel:+380634370449"><i class="fa fa-phone"></i> +38 063 437 04 49</a></li>
-                                <li><a href="https://instagram.com/brand_yfn?igshid=vo3c7uzv2uze"><i class="fa fa-instagram"></i></a></li>
+                                <li><a href="https://instagram.com/brand_yfn?igshid=vo3c7uzv2uze" target="_blank"><i class="fa fa-instagram"></i></a></li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="social-icons pull-right">
                             <ul class="nav">
-                                @*<li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                                    <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                                    <li><a href="#"><i class="fa fa-linkedin"></i></a></li>*@
                                 <li><a href="https://goo.gl/maps/TqMvW5ubCA2PJgZs7" target="_blank"><i class="fa fa-map-marker"></i> Ірпінь, вул. Українська, 48а</a></li>
-                                <li><a href="mailto: Brand.yfn.shop@gmail.com"><i class="fa fa-envelope"></i> Brand.yfn.shop@gmail.com</a></li>
+                                <li><a href="mailto: Brand.yfn.shop@gmail.com" target="_blank"><i class="fa fa-envelope"></i> Brand.yfn.shop@gmail.com</a></li>
                             </ul>
                         </div>
                     </div>
@@ -312,18 +309,7 @@
         <div class="footer-widget">
             <div class="container">
                 <div class="row">
-                    <div class="col-sm-2">
-                        <div class="single-widget">
-                            <h2>Service</h2>
-                            <ul class="nav nav-pills nav-stacked">
-                                <li><a href="#">Online Help</a></li>
-                                <li><a href="#">Contact Us</a></li>
-                                <li><a href="#">Order Status</a></li>
-                                <li><a href="#">Change Location</a></li>
-                                <li><a href="#">FAQ’s</a></li>
-                            </ul>
-                        </div>
-                    </div>
+                    
                     <div class="col-sm-2">
                         <div class="single-widget">
                             <h2>Quock Shop</h2>
@@ -360,14 +346,16 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="col-sm-3 col-sm-offset-1">
+                    <div class="col-sm-3">
                         <div class="single-widget">
-                            <h2>About Shopper</h2>
-                            <form action="#" class="searchform">
-                                <input type="text" placeholder="Your email address" />
-                                <button type="submit" class="btn btn-default"><i class="fa fa-arrow-circle-o-right"></i></button>
-                                <p>Get the most recent updates from <br />our site and be updated your self...</p>
-                            </form>
+                            <h2>Контакти</h2>
+                            <ul class="nav nav-pills nav-stacked">
+                                <li><a href="tel:+380976443016"> +38 097 644 30 16</a></li>
+                                <li><a href="tel:+380634370449"> +38 063 437 04 49</a></li>
+                                <li><a href="https://goo.gl/maps/TqMvW5ubCA2PJgZs7" target="_blank"> Ірпінь, вул. Українська, 48а</a></li>
+                                <li><a href="mailto: Brand.yfn.shop@gmail.com"> Brand.yfn.shop@gmail.com</a></li>
+                                <li><a href="https://instagram.com/brand_yfn?igshid=vo3c7uzv2uze" target="_blank"><img src="~/images/home/InstLogo.webp" width="35"/></a></li>
+                            </ul>
                         </div>
                     </div>
 
@@ -377,9 +365,9 @@
 
         <div class="footer-bottom">
             <div class="container">
-                <div class="row">
-                    <p class="pull-left">Copyright © 2013 E-SHOPPER Inc. All rights reserved.</p>
-                    <p class="pull-right">Designed by <span><a target="_blank" href="http://www.themeum.com">Themeum</a></span></p>
+                <div class="row text-center">
+                    <p class="">Copyright © 2021 Brand Y'fn. All rights reserved.</p>
+                    @*<p class="pull-right">Designed by <span><a target="_blank" href="http://www.themeum.com">Themeum</a></span></p>*@
                 </div>
             </div>
         </div>

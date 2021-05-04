@@ -65,7 +65,8 @@
                                     <li>Всього <span><b>@Model.OrderHeader.OrderTotal</b> грн</span></li>
                                 </ul>
                                 <div class="text-center">
-                                <a  class="btn btn-default check_out" asp-area="Customer" asp-controller="Cart" asp-action="Summary">Продовжити</a>
+                                <a  class="btn btn-default check_out" asp-action="Summary">Продовжити</a>
+                                @*<a  class="btn btn-default check_out" asp-action="Clear" asp-route-listCart="@Model">Продовжити</a>*@
                                 </div>
                             </div>
                         </div>

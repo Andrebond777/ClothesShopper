@@ -84,9 +84,16 @@ namespace BulkyBook.Areas.Customer.Controllers
             if (ModelState.IsValid)
             {
                 //then we will add to cart
-                var claimsIdentity = (ClaimsIdentity)User.Identity;
-                var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);
-                CartObject.ApplicationUserId = claim.Value;
+                if (User.Identity != null)
+                {
+                    var claimsIdentity = (ClaimsIdentity)User.Identity;
+                    var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);
+                    CartObject.ApplicationUserId = claim.Value;
+                }
+                else
+                {
+                    CartObject.ApplicationUserId = null;
+                }
 
                 ShoppingCart cartFromDb = _unitOfWork.ShoppingCart.GetFirstOrDefault(
                     u => u.ApplicationUserId == CartObject.ApplicationUserId && u.ProductId == CartObject.ProductId
@@ -126,6 +133,9 @@ namespace BulkyBook.Areas.Customer.Controllers
             }
         }
 
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        [Authorize]
         public IActionResult AddToCartFromIndex(int id)
         {
             var prodFromDb = _unitOfWork.Product.
