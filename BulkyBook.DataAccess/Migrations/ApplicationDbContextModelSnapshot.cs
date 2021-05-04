@@ -100,6 +100,10 @@ namespace ClothesShop.DataAccess.Migrations
                     b.Property<string>("Comment")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("DeliveryMethod")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -122,9 +126,6 @@ namespace ClothesShop.DataAccess.Migrations
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("SelfPickup")
-                        .HasColumnType("bit");
 
                     b.Property<DateTime>("ShippingDate")
                         .HasColumnType("datetime2");

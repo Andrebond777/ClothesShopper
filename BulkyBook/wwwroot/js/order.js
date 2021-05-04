@@ -35,7 +35,7 @@ function loadDataTable(url) {
             { "data": "id", "width": "5%" },
             { "data": "name", "width": "15%" },
             { "data": "phoneNumber", "width": "15%" },
-            { "data": "selfPickup", "width": "10%" },
+            { "data": "deliveryMethod", "width": "10%" },
             { "data": "orderStatus", "width": "15%" },
             { "data": "orderTotal", "width": "5%" },
             {

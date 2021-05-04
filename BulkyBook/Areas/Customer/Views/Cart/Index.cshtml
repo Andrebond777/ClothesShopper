@@ -11,7 +11,7 @@
                             <thead>
                                 <tr class="cart_menu">
                                     <td class="image">Фото</td>
-                                    <td class="description">Назва</td>
+                                    <td class="description text-center">Назва</td>
                                     <td class="price">Ціна</td>
                                     <td class="quantity">Кількість</td>
                                     <td class="total">Всього</td>
@@ -21,7 +21,7 @@
                             <tbody>
                                 @foreach (var item in Model.ListCart)
                                 {
-                                    <tr>
+                                    <tr class="">
                                         <td class="cart_product">
                                             <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Product.Id"><img src="@item.Product.ImagesUrl[0].Path" alt="Фото..." width="100"></a>
                                         </td>

@@ -32,6 +32,6 @@ namespace BulkyBook.Models
         [Required]
         public string Name { get; set; }
         [Required]
-        public bool SelfPickup { get; set; }
+        public string DeliveryMethod { get; set; }
     }
 }

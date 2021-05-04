@@ -140,7 +140,7 @@ namespace BulkyBook.Areas.Admin.Controllers
             orderHEaderFromDb.PhoneNumber = OrderVM.OrderHeader.PhoneNumber;
             orderHEaderFromDb.StreetAddress = OrderVM.OrderHeader.StreetAddress;
             orderHEaderFromDb.City = OrderVM.OrderHeader.City;
-            orderHEaderFromDb.SelfPickup = OrderVM.OrderHeader.SelfPickup;
+            orderHEaderFromDb.DeliveryMethod = OrderVM.OrderHeader.DeliveryMethod;
             orderHEaderFromDb.Comment = OrderVM.OrderHeader.Comment;
 
             _unitOfWork.Save();

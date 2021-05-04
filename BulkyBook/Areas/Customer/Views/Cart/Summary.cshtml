@@ -47,7 +47,7 @@
                                 </div>
                                 <div class="row my-1">
                                     <div class="col-3">
-                                            <label for="OrderHeader.SelfPickup">Спосіб доставки</label>
+                                            <label for="OrderHeader.DeliveryMethod">Спосіб доставки</label>
                                     </div>
                                     <div class="col-9">
                                         @*<div class="form-group form-check">
@@ -56,9 +56,9 @@
                                                 <span asp-validation-for="OrderHeader.SelfPickup" class="text-danger"></span>
                                             </label>
                                         </div>*@
-                                        <select name="OrderHeader.SelfPickup">
-                                            <option value="true">Самовивіз: Київська обл., м. Ірпінь, вул. Українська, 48а</option>
-                                            <option value="false">Нова пошта</option>
+                                        <select name="OrderHeader.DeliveryMethod">
+                                            <option value="Самовивіз">Самовивіз: Київська обл., м. Ірпінь, вул. Українська, 48а</option>
+                                            <option value="Нова Пошта">Нова Пошта</option>
                                         </select>
                                     </div>
                                 </div>

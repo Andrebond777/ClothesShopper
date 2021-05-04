@@ -15,7 +15,7 @@ namespace BulkyBook.Utility
         public const string ssShoppingCart = "Shoping Cart Session";
 
         public const string StatusPending = "Очікується";
-        public const string StatusApproved = "Підтверджено";
+        public const string StatusApproved = "Прийнято";
         public const string StatusInProcess = "В обробці";
         public const string StatusShipped = "Відправлено";
         public const string StatusCancelled = "Скасовано";
