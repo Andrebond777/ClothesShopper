@@ -101,18 +101,6 @@
                     <div class="col-sm-8">
                         <div class="shop-menu pull-right">
                             <ul class="nav">
-                                <li>
-                                    <a class="nav-link" asp-area="Admin" asp-controller="Order" asp-action="Index">
-                                        @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
-                                        {
-                                            <span>Керувати замовленнями</span>
-                                        }
-                                        else
-                                        {
-                                            <span>Історія замовлень</span>
-                                        }
-                                    </a>
-                                </li>
                                 @if (HttpContextAccessor.HttpContext.Session.GetInt32(SD.ssShoppingCart) != null)
                                 {
                                     <li style="color:white;">
@@ -132,6 +120,18 @@
                                         </a>
                                     </li>
                                 }
+                                <li>
+                                    <a class="nav-link" asp-area="Admin" asp-controller="Order" asp-action="Index">
+                                        @if (User.IsInRole(SD.Role_Employee) || User.IsInRole(SD.Role_Admin))
+                                        {
+                                            <span>Керувати замовленнями</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Історія замовлень</span>
+                                        }
+                                    </a>
+                                </li>
                                 <li><partial name="_LoginPartial" /></li>
                             </ul>
                         </div>

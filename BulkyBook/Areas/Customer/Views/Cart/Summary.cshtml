@@ -47,15 +47,15 @@
                                 </div>
                                 <div class="row my-1">
                                     <div class="col-3">
-                                            <label for="OrderHeader.DeliveryMethod">Спосіб доставки</label>
+                                        <label for="OrderHeader.DeliveryMethod">Спосіб доставки</label>
                                     </div>
                                     <div class="col-9">
                                         @*<div class="form-group form-check">
-                                            <label class="form-check-label">
-                                                <input class="form-check-input" asp-for="OrderHeader.SelfPickup" />
-                                                <span asp-validation-for="OrderHeader.SelfPickup" class="text-danger"></span>
-                                            </label>
-                                        </div>*@
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" asp-for="OrderHeader.SelfPickup" />
+                                                    <span asp-validation-for="OrderHeader.SelfPickup" class="text-danger"></span>
+                                                </label>
+                                            </div>*@
                                         <select name="OrderHeader.DeliveryMethod">
                                             <option value="Самовивіз">Самовивіз: Київська обл., м. Ірпінь, вул. Українська, 48а</option>
                                             <option value="Нова Пошта">Нова Пошта</option>
@@ -105,15 +105,15 @@
                                 </h4>
                                 <ul class="list-group mb-3">
                                     @*@foreach (var details in Model.ListCart)
-                                    {
-                                        <li class="list-group-item d-flex justify-content-between">
-                                            <div>
-                                                <h6 class="my-0">@details.Product.Title</h6>
-                                                <small class="text-muted">Quantity: @details.Count</small>
-                                            </div>
-                                            <span class="text-muted">$@(details.Price * details.Count) </span>
-                                        </li>
-                                    }*@
+                                        {
+                                            <li class="list-group-item d-flex justify-content-between">
+                                                <div>
+                                                    <h6 class="my-0">@details.Product.Title</h6>
+                                                    <small class="text-muted">Quantity: @details.Count</small>
+                                                </div>
+                                                <span class="text-muted">$@(details.Price * details.Count) </span>
+                                            </li>
+                                        }*@
                                     <li class="list-group-item d-flex justify-content-center bg-light">
                                         <h4 class="text-info"><b>@(Model.OrderHeader.OrderTotal)</b> грн</h4>
                                     </li>
@@ -126,20 +126,18 @@
                 <!--<div class="card-footer">
                     <div class="row">
                         <div class="col-12 col-md-8 pt-2">-->
-                            @*<p style="color:maroon; font-size:14px;">Estimate Arrival Date: @DateTime.Now.AddDays(7).ToShortDateString() - @DateTime.Now.AddDays(14).ToShortDateString()</p>*@
-                        <!--</div>
-                        <div class="col-12 col-md-4">-->
-
-                            @*@{
-                                    var OrderTotalForStripe = Model.OrderHeader.OrderTotal * 100;
-                                }*@
-                            <!--<button type="submit" value="Place Order" class="btn btn-primary form-control">Розмістити замовлення</button>-->
-                            @*<a asp-action="SummaryPost" class="btn btn-outline-info btn-sm">Proceed</a>*@
-                        <!--</div>
+                @*<p style="color:maroon; font-size:14px;">Estimate Arrival Date: @DateTime.Now.AddDays(7).ToShortDateString() - @DateTime.Now.AddDays(14).ToShortDateString()</p>*@
+                <!--</div>
+                <div class="col-12 col-md-4">-->
+                @*@{
+                        var OrderTotalForStripe = Model.OrderHeader.OrderTotal * 100;
+                    }*@
+                <!--<button type="submit" value="Place Order" class="btn btn-primary form-control">Розмістити замовлення</button>-->
+                @*<a asp-action="SummaryPost" class="btn btn-outline-info btn-sm">Proceed</a>*@
+                <!--</div>
 
                     </div>
                 </div>-->
-
                 @*<div class="shopper-informations">
                         <div class="row">
                             <div class="col-sm-0">
@@ -244,56 +242,13 @@
             </div>
         </div>
     </div>
+    <div class="review-payment">
+        <h2><b>Товари в кошику</b></h2>
+    </div>
+    <partial name="_ProductsTable" model="Model" />
 </form>
 
-<div class="review-payment">
-    <h2><b>Товари в кошику</b></h2>
-</div>
-<section id="cart_items">
-    <div class="table-responsive cart_info container">
-        <table class="table table-condensed">
-            <thead>
-                <tr class="cart_menu">
-                    <td class="image">Фото</td>
-                    <td class="description">Назва</td>
-                    <td class="price">Ціна</td>
-                    <td class="quantity">Кількість</td>
-                    <td class="total">Всього</td>
-                    <td></td>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.ListCart)
-                {
-                    <tr>
-                        <td class="cart_product">
-                            <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Product.Id"><img src="@item.Product.ImagesUrl[0].Path" alt="Фото..." width="100"></a>
-                        </td>
-                        <td class="cart_description">
-                            <h4><a asp-controller="Home" asp-action="Details" asp-route-id="@item.Product.Id">@item.Product.Title</a></h4>
-                        </td>
-                        <td class="cart_price">
-                            <p>@item.Product.Price грн</p>
-                        </td>
-                        <td class="cart_quantity">
-                            <div class="cart_quantity_button">
-                                <a class="cart_quantity_down" asp-action="minusSummary" asp-route-cartId="@item.Id"> - </a>
-                                <input class="cart_quantity_input" type="text" name="quantity" value="@item.Count" autocomplete="off" size="2">
-                                <a class="cart_quantity_up" asp-action="plusSummary" asp-route-cartId="@item.Id"> + </a>
-                            </div>
-                        </td>
-                        <td class="cart_total">
-                            <p class="cart_total_price"><b>@item.OneTypeTotal</b> грн</p>
-                        </td>
-                        <td class="cart_delete">
-                            <a class="cart_quantity_delete" asp-action="removeSummary" asp-route-cartId="@item.Id"><i class="fa fa-times"></i></a>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-</section>
+
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

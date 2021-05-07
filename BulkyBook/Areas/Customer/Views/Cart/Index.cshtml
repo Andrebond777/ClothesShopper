@@ -1,86 +1,39 @@
 ﻿@model BulkyBook.Models.ViewModels.ShoppingCartVM
 
-<form method="post">
-    @if (Model.ListCart.Count() > 0)
-    {
-        <body>
-            <section id="cart_items">
-                <div class="container">
-                    <div class="table-responsive cart_info">
-                        <table class="table table-condensed">
-                            <thead>
-                                <tr class="cart_menu">
-                                    <td class="image">Фото</td>
-                                    <td class="description text-center">Назва</td>
-                                    <td class="price">Ціна</td>
-                                    <td class="quantity">Кількість</td>
-                                    <td class="total">Всього</td>
-                                    <td></td>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var item in Model.ListCart)
-                                {
-                                    <tr class="">
-                                        <td class="cart_product">
-                                            <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Product.Id"><img src="@item.Product.ImagesUrl[0].Path" alt="Фото..." width="100"></a>
-                                        </td>
-                                        <td class="cart_description text-center">
-                                            <h4><a asp-controller="Home" asp-action="Details" asp-route-id="@item.Product.Id">@item.Product.Title</a></h4>
-                                        </td>
-                                        <td class="cart_price">
-                                            <p>@item.Product.Price грн</p>
-                                        </td>
-                                        <td class="cart_quantity">
-                                            <div class="cart_quantity_button">
-                                                <a class="cart_quantity_down" asp-action="minus" asp-route-cartId="@item.Id"> - </a>
-                                                <input class="cart_quantity_input" type="text" name="quantity" value="@item.Count" autocomplete="off" size="2">
-                                                <a class="cart_quantity_up" asp-action="plus" asp-route-cartId="@item.Id"> + </a>
-                                            </div>
-                                        </td>
-                                        <td class="cart_total">
-                                            <p class="cart_total_price"><b>@item.OneTypeTotal</b> грн</p>
-                                        </td>
-                                        <td class="cart_delete">
-                                            <a class="cart_quantity_delete" asp-action="remove" asp-route-cartId="@item.Id"><i class="fa fa-times"></i></a>
-                                        </td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section> <!--/#cart_items-->
 
-            <section id="do_action">
-                <div class="container">
-                    @*<div class="heading">
+@if (Model.ListCart.Count() > 0)
+{
+    <form method="post">
+        <partial name="_ProductsTable" model="Model" />
+
+        <section id="do_action">
+            <div class="container">
+                @*<div class="heading">
                         <h3>What would you like to do next?</h3>
                         <p>Choose if you have a discount code or reward points you want to use or would like to estimate your delivery cost.</p>
                     </div>*@
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <div class="total_area col-sm-5" >
-                                <ul>
-                                    <li>Всього <span><b>@Model.OrderHeader.OrderTotal</b> грн</span></li>
-                                </ul>
-                                <div class="text-center">
-                                <a  class="btn btn-default check_out" asp-action="Summary">Продовжити</a>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="total_area col-sm-5">
+                            <ul>
+                                <li>Всього <span><b>@Model.OrderHeader.OrderTotal</b> грн</span></li>
+                            </ul>
+                            <div class="text-center">
+                                <a class="btn btn-default check_out" asp-action="Summary">Продовжити</a>
                                 @*<a  class="btn btn-default check_out" asp-action="Clear" asp-route-listCart="@Model">Продовжити</a>*@
-                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section><!--/#do_action-->
-        </body>
-    }
-    else
-    {
-        <div class="EmptyCart">
-            <img src="~/images/cart/EmptyCart.png" width="300" alt="Кошик покупок" />
-            <p><b>Кошик покупок порожній!</b></p>
-            <a class="btn btn-default" asp-area="Customer" asp-controller="Home" asp-action="Index" class="btn btn-outline-info btn-sm">Продовжити</a>
-        </div>
-    }
-</form>
+            </div>
+        </section><!--/#do_action-->
+    </form>
+}
+else
+{
+    <div class="EmptyCart">
+        <img src="~/images/cart/EmptyCart.png" width="300" alt="Кошик покупок" />
+        <p><b>Кошик покупок порожній!</b></p>
+        <a class="btn btn-default btn-outline-info btn-sm" asp-area="Customer" asp-controller="Home" asp-action="Index">Продовжити</a>
+    </div>
+}

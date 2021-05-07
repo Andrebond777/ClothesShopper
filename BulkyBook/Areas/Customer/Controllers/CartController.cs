@@ -59,7 +59,7 @@ namespace BulkyBook.Areas.Customer.Controllers
                 list.OneTypeTotal = (list.Product.Price * list.Count);
             }
 
-                return View(ShoppingCartVM);
+            return View(ShoppingCartVM);
         }
 
         [HttpPost]
@@ -221,7 +221,8 @@ namespace BulkyBook.Areas.Customer.Controllers
             ShoppingCartVM.OrderHeader.Name = ShoppingCartVM.OrderHeader.ApplicationUser.Name;
             ShoppingCartVM.OrderHeader.PhoneNumber = ShoppingCartVM.OrderHeader.ApplicationUser.PhoneNumber;
             ShoppingCartVM.OrderHeader.StreetAddress = ShoppingCartVM.OrderHeader.ApplicationUser.StreetAddress;
-            ShoppingCartVM.OrderHeader.City = ShoppingCartVM.OrderHeader.ApplicationUser.City;
+
+            //ShoppingCartVM.OrderHeader.City = ShoppingCartVM.OrderHeader.ApplicationUser.City;
 
             return View(ShoppingCartVM);
         }
@@ -253,6 +254,8 @@ namespace BulkyBook.Areas.Customer.Controllers
                 item.Price = item.Product.Price;
                 OrderDetails orderDetails = new OrderDetails()
                 {
+                    Size = item.Size,
+                    Color = item.Color,
                     ProductId = item.ProductId,
                     OrderId = ShoppingCartVM.OrderHeader.Id,
                     Price = item.Price,
