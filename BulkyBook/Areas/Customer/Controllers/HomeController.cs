@@ -207,7 +207,7 @@ namespace BulkyBook.Areas.Customer.Controllers
 
                 ShoppingCart cartFromDb = _unitOfWork.ShoppingCart.GetFirstOrDefault(
                     u => u.ApplicationUserId == CartObject.ApplicationUserId && u.ProductId == CartObject.ProductId
-                    ,includeProperties: "Product,Product.ImagesUrl"
+                    && u.Size == CartObject.Size && u.Color == CartObject.Color, includeProperties: "Product,Product.ImagesUrl"
                     );
 
                 if (cartFromDb == null)

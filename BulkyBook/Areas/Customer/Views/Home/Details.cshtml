@@ -1,228 +1,76 @@
 ﻿@model BulkyBook.Models.ShoppingCart
 
 
-	<section>
-		<div class="container">
-			<div class="row">
-				<!--<div class="col-sm-3">
-					<div class="left-sidebar">
-						<h2>Category</h2>
-						<div class="panel-group category-products" id="accordian">--><!--category-productsr-->
-							<!--<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title">
-										<a data-toggle="collapse" data-parent="#accordian" href="#sportswear">
-											<span class="badge pull-right"><i class="fa fa-plus"></i></span>
-											Sportswear
-										</a>
-									</h4>
-								</div>
-								<div id="sportswear" class="panel-collapse collapse">
-									<div class="panel-body">
-										<ul>
-											<li><a href="">Nike </a></li>
-											<li><a href="">Under Armour </a></li>
-											<li><a href="">Adidas </a></li>
-											<li><a href="">Puma</a></li>
-											<li><a href="">ASICS </a></li>
-										</ul>
-									</div>
-								</div>
-							</div>
-							<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title">
-										<a data-toggle="collapse" data-parent="#accordian" href="#mens">
-											<span class="badge pull-right"><i class="fa fa-plus"></i></span>
-											Mens
-										</a>
-									</h4>
-								</div>
-								<div id="mens" class="panel-collapse collapse">
-									<div class="panel-body">
-										<ul>
-											<li><a href="">Fendi</a></li>
-											<li><a href="">Guess</a></li>
-											<li><a href="">Valentino</a></li>
-											<li><a href="">Dior</a></li>
-											<li><a href="">Versace</a></li>
-											<li><a href="">Armani</a></li>
-											<li><a href="">Prada</a></li>
-											<li><a href="">Dolce and Gabbana</a></li>
-											<li><a href="">Chanel</a></li>
-											<li><a href="">Gucci</a></li>
-										</ul>
-									</div>
-								</div>
-							</div>
-							
-							<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title">
-										<a data-toggle="collapse" data-parent="#accordian" href="#womens">
-											<span class="badge pull-right"><i class="fa fa-plus"></i></span>
-											Womens
-										</a>
-									</h4>
-								</div>
-								<div id="womens" class="panel-collapse collapse">
-									<div class="panel-body">
-										<ul>
-											<li><a href="">Fendi</a></li>
-											<li><a href="">Guess</a></li>
-											<li><a href="">Valentino</a></li>
-											<li><a href="">Dior</a></li>
-											<li><a href="">Versace</a></li>
-										</ul>
-									</div>
-								</div>
-							</div>
-							<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title"><a href="#">Kids</a></h4>
-								</div>
-							</div>
-							<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title"><a href="#">Fashion</a></h4>
-								</div>
-							</div>
-							<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title"><a href="#">Households</a></h4>
-								</div>
-							</div>
-							<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title"><a href="#">Interiors</a></h4>
-								</div>
-							</div>
-							<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title"><a href="#">Clothing</a></h4>
-								</div>
-							</div>
-							<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title"><a href="#">Bags</a></h4>
-								</div>
-							</div>
-							<div class="panel panel-default">
-								<div class="panel-heading">
-									<h4 class="panel-title"><a href="#">Shoes</a></h4>
-								</div>
-							</div>
-						</div>--><!--/category-products-->
-					<!--</div>
-				</div>-->
+<section>
+	<div class="container">
+		<div class="row">
+			<!--<div class="col-sm-3">
+			</div>-->
 				
-				<div class="col-sm-12 padding-right">
-					<div class="product-details"><!--product-details-->
-						<!--<div class="col-sm-5">
-							<div class="view-product">
-								<img src=" //at sign// Model.Product.ImageUrl" alt="" />
-								<h3>ZOOM</h3>
-							</div>
-							<div id="similar-product" class="carousel slide" data-ride="carousel">-->
-								
-								  <!-- Wrapper for slides -->
-								    <!--<div class="carousel-inner">
-										<div class="item active">
-										  <a href=""><img src="~/images/product-details/similar1.jpg" alt=""></a>
-										  <a href=""><img src="~/images/product-details/similar2.jpg" alt=""></a>
-										  <a href=""><img src="~/images/product-details/similar3.jpg" alt=""></a>
-										</div>
-										<div class="item">
-										  <a href=""><img src="~/images/product-details/similar1.jpg" alt=""></a>
-										  <a href=""><img src="~/images/product-details/similar2.jpg" alt=""></a>
-										  <a href=""><img src="~/images/product-details/similar3.jpg" alt=""></a>
-										</div>
-										<div class="item">
-										  <a href=""><img src="~/images/product-details/similar1.jpg" alt=""></a>
-										  <a href=""><img src="~/images/product-details/similar2.jpg" alt=""></a>
-										  <a href=""><img src="~/images/product-details/similar3.jpg" alt=""></a>
-										</div>
-										
-									</div>-->
+			<div class="col-sm-12 padding-right">
+				<div class="product-details"><!--product-details-->
+				<link  href="https://cdnjs.cloudflare.com/ajax/libs/fotorama/4.6.4/fotorama.css" rel="stylesheet">
 
-								  <!-- Controls -->
-								  <!--<a class="left item-control" href="#similar-product" data-slide="prev">
-									<i class="fa fa-angle-left"></i>
-								  </a>
-								  <a class="right item-control" href="#similar-product" data-slide="next">
-									<i class="fa fa-angle-right"></i>
-								  </a>
-							</div>
-						</div>-->
-
-						<!-- jQuery 1.8 or later, 33 KB -->
-
-
-					<!-- Fotorama from CDNJS, 19 KB -->
-					<link  href="https://cdnjs.cloudflare.com/ajax/libs/fotorama/4.6.4/fotorama.css" rel="stylesheet">
-
-                        <div class="col-sm-6">
-                            <div class="fotorama"
-                                    data-nav="thumbs"
-                                    data-shuffle="true"
-                                    data-keyboard="true"
-                                    data-autoplay="true"
-                                    data-loop="true"
-                                    data-width="100%">
-								@if(Model.Product.ImagesUrl != null)
-                                { 
-									foreach (var url in Model.Product.ImagesUrl)
-									{
-										<img src="@url.Path">
-                                    }
+                    <div class="col-sm-6">
+                        <div class="fotorama"
+                                data-nav="thumbs"
+                                data-shuffle="true"
+                                data-keyboard="true"
+                                data-autoplay="true"
+                                data-loop="true"
+                                data-width="100%">
+							@if(Model.Product.ImagesUrl != null)
+                            { 
+								foreach (var url in Model.Product.ImagesUrl)
+								{
+									<img src="@url.Path">
                                 }
-                                @*<img src="~/images/home/gallery2.jpg">
-                                <img src="~/images/home/gallery3.jpg">*@
-                            </div>
+                            }
                         </div>
+                    </div>
 
-						<form method="post">
-							<input hidden asp-for="ProductId" />
-							<div class="col-sm-6">
-								<div class="product-information"><!--/product-information-->
-									<h1>@Model.Product.Title</h1>
-                                    <span>
-                                        <span>@Model.Product.Price₴</span>
+					<form method="post">
+						<input hidden asp-for="ProductId" />
+						<div class="col-sm-6">
+							<div class="product-information"><!--/product-information-->
+								<h1>@Model.Product.Title</h1>
+                                <span>
+                                    <span>@Model.Product.Price₴</span>
+                                </span>
+                                <span>
+
+                                    <select asp-for="Size" class="col-6">
+                                        <option value="Виберіть розмір">Виберіть розмір</option>
+                                        <option value="XS">XS</option>
+                                        <option value="S">S</option>
+                                        <option value="M">M</option>
+                                        <option value="L">L</option>
+                                        <option value="XL">XL</option>
+                                    </select>
+
+                                    <span class="pt-2">
+                                        <input class="form-control-range pull-left" min="1" max="999" asp-for="Count" />
+
+                                        <button type="submit" class="btn btn-fefault cart pull-left" @*value="Add to Cart"*@>
+                                            <i class="fa fa-shopping-cart"></i>
+                                            Додати в кошик
+                                        </button>
                                     </span>
-                                    <span>
-
-                                        <select asp-for="Size" class="col-6">
-                                            <option value="Виберіть розмір">Виберіть розмір</option>
-                                            <option value="XS">XS</option>
-                                            <option value="S">S</option>
-                                            <option value="M">M</option>
-                                            <option value="L">L</option>
-                                            <option value="XL">XL</option>
-                                        </select>
-
-                                        <span class="pt-2">
-                                            <input class="form-control-range pull-left" min="1" max="999" asp-for="Count" />
-
-                                            <button type="submit" class="btn btn-fefault cart pull-left" @*value="Add to Cart"*@>
-                                                <i class="fa fa-shopping-cart"></i>
-                                                Додати в кошик
-                                            </button>
-                                        </span>
-                                    </span>
-									@*<div class="col-12 col-md-6 pb-1">
-										<button type="submit" value="Add to Cart" class="btn btn-primary btn-square btn-lg form-control" style="height:50px;">Add to Cart</button>
-									</div>*@
-									@*<p><b>Availability:</b> In Stock</p>
-									<p><b>Condition:</b> New</p>
-									<p><b>Brand:</b> E-SHOPPER</p>*@
-									<p><b>Опис:</b> @Html.Raw(Model.Product.Description)</p>
-									<p><b>Склад:</b> @Html.Raw(Model.Product.Consist)</p>
-									<p><b>Умови догляду:</b> @Html.Raw(Model.Product.CareConditions)</p>
-								</div><!--/product-information-->
-							</div>
-						</form>
-					</div><!--/product-details-->
-				</div>
+                                </span>
+								@*<div class="col-12 col-md-6 pb-1">
+									<button type="submit" value="Add to Cart" class="btn btn-primary btn-square btn-lg form-control" style="height:50px;">Add to Cart</button>
+								</div>*@
+								@*<p><b>Availability:</b> In Stock</p>
+								<p><b>Condition:</b> New</p>
+								<p><b>Brand:</b> E-SHOPPER</p>*@
+								<p><b>Опис:</b> @Html.Raw(Model.Product.Description)</p>
+								<p><b>Склад:</b> @Html.Raw(Model.Product.Consist)</p>
+								<p><b>Умови догляду:</b> @Html.Raw(Model.Product.CareConditions)</p>
+							</div><!--/product-information-->
+						</div>
+					</form>
+				</div><!--/product-details-->
 			</div>
 		</div>
-	</section>					
+	</div>
+</section>					
