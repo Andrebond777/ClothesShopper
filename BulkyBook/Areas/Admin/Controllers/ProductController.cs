@@ -31,6 +31,30 @@ namespace BulkyBook.Areas.Admin.Controllers
             return View();
         }
 
+        public IActionResult AddColors(int? productId)
+        {
+            var product = _unitOfWork.Product.GetFirstOrDefault(p => p.Id == productId, "Colors");
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            return View(product);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult AddColors(Product product)
+        {
+            var productFromDb = _unitOfWork.Product.GetFirstOrDefault(p => p.Id == product.Id, "Colors");
+            productFromDb.Colors = product.Colors;
+
+            _unitOfWork.Product.Update(productFromDb);
+            _unitOfWork.Save();
+
+            return RedirectToAction(nameof(Index));
+        }
+
         public async Task<IActionResult> Upsert(int? id)
         {
             
@@ -54,29 +78,41 @@ namespace BulkyBook.Areas.Admin.Controllers
                     Value = i.Id.ToString()
                 }),
             };
+
             if (id == null)
             {
                 //this is for create
                 return View(productVM);
             }
+
             //this is for edit
             //var product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
-            productVM.Product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
+            productVM.Product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl,Colors");
             if (productVM.Product == null)
             {
                 return NotFound();
             }
+            //productVM.Product.Colors = new List<Color>(3);
+            //productVM.Product.Colors[0].Name = "One";
+            //productVM.Product.Colors[1].Name = "Two";
+            //productVM.Product.Colors[2].Name = "Three";
             return View(productVM);
 
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Upsert(ProductVM productVM)
+        public async Task<IActionResult> Upsert(ProductVM productVM, int colorsQuantity)
         {
 
             if (ModelState.IsValid)
             {
+                productVM.Product.Colors = new List<Color>(colorsQuantity);
+                for (int i = 0; i < colorsQuantity; i++)
+                {
+                    productVM.Product.Colors.Add(new Color());
+                }
+
                 string webRootPath = _hostEnvironment.WebRootPath;
                 var files = HttpContext.Request.Form.Files;
                 if (files.Count > 0)
@@ -130,7 +166,7 @@ namespace BulkyBook.Areas.Admin.Controllers
                     _unitOfWork.Product.Update(productVM.Product);
                 }
                 _unitOfWork.Save();
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(AddColors), new { productId = productVM.Product.Id });
             }
             else
             {
@@ -161,7 +197,7 @@ namespace BulkyBook.Areas.Admin.Controllers
         [HttpDelete]
         public IActionResult Delete(int id)
         {
-            var objFromDb = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
+            var objFromDb = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl,Colors");
             if (objFromDb == null)
             {
                 return Json(new { success = false, message = "Error while deleting" });
@@ -176,7 +212,13 @@ namespace BulkyBook.Areas.Admin.Controllers
                     _unitOfWork.FilePath.Remove(objFromDb.ImagesUrl[i]);
                 }
             }
-            _unitOfWork.Product.Remove(objFromDb);
+
+            for (int i = 0; i < objFromDb.Colors.Count(); i++)
+            {
+                _unitOfWork.Color.Remove(objFromDb.Colors[i]);
+            }
+
+                _unitOfWork.Product.Remove(objFromDb);
             _unitOfWork.Save();
             return Json(new { success = true, message = "Delete Successful" });
 

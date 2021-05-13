@@ -14,6 +14,7 @@ namespace BulkyBook.DataAccess.Repository.IRepository
         IOrderHeaderRepository OrderHeader { get; }
         IOrderDetailsRepository OrderDetails { get; }
         IFilePathRepository FilePath { get; }
+        IColorRepository Color { get; }
 
         void Save();
     }

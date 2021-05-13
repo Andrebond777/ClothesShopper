@@ -48,7 +48,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             ShoppingCartVM = new ShoppingCartVM()
             {
                 OrderHeader = new Models.OrderHeader(),
-                ListCart = _unitOfWork.ShoppingCart.GetAll(u=>u.ApplicationUserId==claim.Value, includeProperties: "Product,Product.Category,Product.ImagesUrl").ToList()
+                ListCart = _unitOfWork.ShoppingCart.GetAll(u=>u.ApplicationUserId==claim.Value, includeProperties: "Product,Product.Category,Product.ImagesUrl,Product.Colors").ToList()
             };
             ShoppingCartVM.OrderHeader.ApplicationUser = _unitOfWork.ApplicationUser
                                                         .GetFirstOrDefault(u => u.Id == claim.Value);
@@ -105,7 +105,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult Plus(int cartId)
         {
             var cart = _unitOfWork.ShoppingCart.GetFirstOrDefault
-                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl");
+                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl,Product.Colors");
             cart.Count += 1;
             cart.Price = cart.Product.Price;
             _unitOfWork.Save();
@@ -115,7 +115,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult Minus(int cartId)
         {
             var cart = _unitOfWork.ShoppingCart.GetFirstOrDefault
-                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl");
+                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl,Product.Colors");
 
             if (cart.Count == 1)
             {
@@ -137,7 +137,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult Remove(int cartId)
         {
             var cart = _unitOfWork.ShoppingCart.GetFirstOrDefault
-                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl");
+                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl,Product.Colors");
 
              var cnt = _unitOfWork.ShoppingCart.GetAll(u => u.ApplicationUserId == cart.ApplicationUserId).ToList().Count;
                 _unitOfWork.ShoppingCart.Remove(cart);
@@ -162,7 +162,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult PlusSummary(int cartId)
         {
             var cart = _unitOfWork.ShoppingCart.GetFirstOrDefault
-                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl");
+                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl,Product.Colors");
             cart.Count += 1;
             cart.Price = cart.Product.Price;
             _unitOfWork.Save();
@@ -172,7 +172,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult MinusSummary(int cartId)
         {
             var cart = _unitOfWork.ShoppingCart.GetFirstOrDefault
-                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl");
+                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl,Product.Colors");
 
             if (cart.Count == 1)
             {
@@ -194,7 +194,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult RemoveSummary(int cartId)
         {
             var cart = _unitOfWork.ShoppingCart.GetFirstOrDefault
-                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl");
+                            (c => c.Id == cartId, includeProperties: "Product,Product.ImagesUrl,Product.Colors");
 
             var cnt = _unitOfWork.ShoppingCart.GetAll(u => u.ApplicationUserId == cart.ApplicationUserId).ToList().Count;
             _unitOfWork.ShoppingCart.Remove(cart);
@@ -216,7 +216,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             {
                 OrderHeader = new Models.OrderHeader(),
                 ListCart = _unitOfWork.ShoppingCart.GetAll(c => c.ApplicationUserId == claim.Value,
-                                                            includeProperties: "Product,Product.ImagesUrl").ToList()
+                                                            includeProperties: "Product,Product.ImagesUrl,Product.Colors").ToList()
             };
 
             if (!ShoppingCartVM.ListCart.Any())
@@ -251,7 +251,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             {
                 OrderHeader = new Models.OrderHeader(),
                 ListCart = _unitOfWork.ShoppingCart.GetAll(c => c.ApplicationUserId == claim.Value,
-                                                            includeProperties: "Product,Product.ImagesUrl").ToList()
+                                                            includeProperties: "Product,Product.ImagesUrl,Product.Colors").ToList()
             };
 
             if (!ShoppingCartVM.ListCart.Any())
@@ -286,7 +286,7 @@ namespace BulkyBook.Areas.Customer.Controllers
 
             ShoppingCartVM.ListCart = _unitOfWork.ShoppingCart
                                         .GetAll(c => c.ApplicationUserId == claim.Value,
-                                        includeProperties: "Product,Product.ImagesUrl").ToList();
+                                        includeProperties: "Product,Product.ImagesUrl,Product.Colors").ToList();
 
             ShoppingCartVM.OrderHeader.PaymentStatus = SD.PaymentStatusPending;
             ShoppingCartVM.OrderHeader.OrderStatus = SD.StatusPending;

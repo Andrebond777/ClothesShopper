@@ -38,7 +38,14 @@
                                     <span>@Model.Product.Price₴</span>
                                 </span>
                                 <span>
-
+                                    <select asp-for="Size" class="col-6">
+                                        <option value="Виберіть колір">Виберіть колір</option>
+                                        @for (int i = 0; i < @Model.Product.Colors.Count(); i++)
+                                        {
+                                            <option value="@Model.Product.Colors[i].Name">@Model.Product.Colors[i].Name</option>
+                                        }
+                                    </select>
+                                    <p></p>
                                     <select asp-for="Size" class="col-6">
                                         <option value="Виберіть розмір">Виберіть розмір</option>
                                         <option value="XS">XS</option>

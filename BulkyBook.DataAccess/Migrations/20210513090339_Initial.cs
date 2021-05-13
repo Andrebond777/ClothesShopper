@@ -43,10 +43,8 @@ namespace BulkyBook.DataAccess.Migrations
                     Discriminator = table.Column<string>(nullable: false),
                     StreetAddress = table.Column<string>(nullable: true),
                     City = table.Column<string>(nullable: true),
-                    PostalCode = table.Column<string>(nullable: true),
                     IsMale = table.Column<bool>(nullable: true),
-                    Name = table.Column<string>(nullable: true),
-                    SurName = table.Column<string>(nullable: true)
+                    Name = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
                 {
@@ -182,18 +180,15 @@ namespace BulkyBook.DataAccess.Migrations
                     OrderDate = table.Column<DateTime>(nullable: false),
                     ShippingDate = table.Column<DateTime>(nullable: false),
                     OrderTotal = table.Column<double>(nullable: false),
-                    TrackingNumber = table.Column<string>(nullable: true),
-                    Carrier = table.Column<string>(nullable: true),
                     OrderStatus = table.Column<string>(nullable: true),
                     PaymentStatus = table.Column<string>(nullable: true),
                     PaymentDate = table.Column<DateTime>(nullable: false),
-                    PaymentDueDate = table.Column<DateTime>(nullable: false),
-                    TransactionId = table.Column<string>(nullable: true),
+                    City = table.Column<string>(nullable: true),
+                    StreetAddress = table.Column<string>(nullable: true),
+                    Comment = table.Column<string>(nullable: true),
                     PhoneNumber = table.Column<string>(nullable: false),
-                    StreetAddress = table.Column<string>(nullable: false),
-                    City = table.Column<string>(nullable: false),
-                    PostalCode = table.Column<string>(nullable: false),
-                    Name = table.Column<string>(nullable: false)
+                    Name = table.Column<string>(nullable: false),
+                    DeliveryMethod = table.Column<string>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -214,6 +209,8 @@ namespace BulkyBook.DataAccess.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Title = table.Column<string>(nullable: false),
                     Description = table.Column<string>(nullable: true),
+                    Consist = table.Column<string>(nullable: true),
+                    CareConditions = table.Column<string>(nullable: true),
                     Price = table.Column<double>(nullable: false),
                     CategoryId = table.Column<int>(nullable: false)
                 },
@@ -226,6 +223,26 @@ namespace BulkyBook.DataAccess.Migrations
                         principalTable: "Categories",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Colors",
+                columns: table => new
+                {
+                    Id = table.Column<int>(nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(nullable: true),
+                    ProductId = table.Column<int>(nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Colors", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Colors_Products_ProductId",
+                        column: x => x.ProductId,
+                        principalTable: "Products",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -256,6 +273,8 @@ namespace BulkyBook.DataAccess.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     OrderId = table.Column<int>(nullable: false),
                     ProductId = table.Column<int>(nullable: false),
+                    Size = table.Column<string>(nullable: true),
+                    Color = table.Column<string>(nullable: true),
                     Count = table.Column<int>(nullable: false),
                     Price = table.Column<double>(nullable: false)
                 },
@@ -284,6 +303,9 @@ namespace BulkyBook.DataAccess.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ApplicationUserId = table.Column<string>(nullable: true),
                     ProductId = table.Column<int>(nullable: false),
+                    Size = table.Column<string>(nullable: true),
+                    Color = table.Column<string>(nullable: true),
+                    OneTypeTotal = table.Column<double>(nullable: false),
                     Count = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
@@ -343,6 +365,11 @@ namespace BulkyBook.DataAccess.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Colors_ProductId",
+                table: "Colors",
+                column: "ProductId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_FilePaths_ProductId",
                 table: "FilePaths",
                 column: "ProductId");
@@ -394,6 +421,9 @@ namespace BulkyBook.DataAccess.Migrations
 
             migrationBuilder.DropTable(
                 name: "AspNetUserTokens");
+
+            migrationBuilder.DropTable(
+                name: "Colors");
 
             migrationBuilder.DropTable(
                 name: "FilePaths");

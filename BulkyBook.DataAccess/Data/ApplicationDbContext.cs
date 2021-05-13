@@ -20,6 +20,7 @@ namespace BulkyBook.DataAccess.Data
         public DbSet<OrderHeader> OrderHeaders { get; set; }
         public DbSet<OrderDetails> OrderDetails { get; set; }
         public DbSet<FilePath> FilePaths { get; set; }
+        public DbSet<Color> Colors { get; set; }
     }
 }
 

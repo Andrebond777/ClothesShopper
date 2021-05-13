@@ -20,6 +20,7 @@ namespace BulkyBook.Models
         [Range(1, 10000000)]
         public double Price { get; set; }
         public List<FilePath> ImagesUrl { get; set; }
+        public List<Color> Colors { get; set; }
 
         [Required]
         public int CategoryId { get; set; }
