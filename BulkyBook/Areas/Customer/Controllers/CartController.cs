@@ -48,7 +48,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             ShoppingCartVM = new ShoppingCartVM()
             {
                 OrderHeader = new Models.OrderHeader(),
-                ListCart = _unitOfWork.ShoppingCart.GetAll(u=>u.ApplicationUserId==claim.Value, includeProperties: "Product,Product.ImagesUrl")
+                ListCart = _unitOfWork.ShoppingCart.GetAll(u=>u.ApplicationUserId==claim.Value, includeProperties: "Product,Product.Category,Product.ImagesUrl").ToList()
             };
             ShoppingCartVM.OrderHeader.ApplicationUser = _unitOfWork.ApplicationUser
                                                         .GetFirstOrDefault(u => u.Id == claim.Value);
@@ -216,13 +216,27 @@ namespace BulkyBook.Areas.Customer.Controllers
             {
                 OrderHeader = new Models.OrderHeader(),
                 ListCart = _unitOfWork.ShoppingCart.GetAll(c => c.ApplicationUserId == claim.Value,
-                                                            includeProperties: "Product,Product.ImagesUrl")
+                                                            includeProperties: "Product,Product.ImagesUrl").ToList()
             };
 
             if (!ShoppingCartVM.ListCart.Any())
                 return RedirectToAction(nameof(Index));
 
-            cartFromDb.ListCart = CartVMObject.ListCart;
+            for (int i = 0; i < cartFromDb.ListCart.Count(); i++)
+            {
+                cartFromDb.ListCart[i].Size = CartVMObject.ListCart[i].Size;
+            }
+
+            //foreach (var item in cartFromDb.ListCart)
+            //{
+            //    var newValue = CartVMObject.ListCart.FirstOrDefault(_ => _.Id == item.Id);
+
+            //    if(newValue?.Size != null)
+            //    {
+            //        item.Size = newValue.Size;
+            //    }
+            //}
+
             _unitOfWork.Save();
 
             return RedirectToAction("Summary");
@@ -237,7 +251,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             {
                 OrderHeader = new Models.OrderHeader(),
                 ListCart = _unitOfWork.ShoppingCart.GetAll(c => c.ApplicationUserId == claim.Value,
-                                                            includeProperties: "Product,Product.ImagesUrl")
+                                                            includeProperties: "Product,Product.ImagesUrl").ToList()
             };
 
             if (!ShoppingCartVM.ListCart.Any())
@@ -263,7 +277,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         [HttpPost]
         [ActionName("Summary")]
         //[AutoValidateAntiforgeryToken]
-        public IActionResult SummaryPost(string stripeToken)
+        public IActionResult SummaryPost(ShoppingCartVM CartVMObject)
         {
             var claimsIdentity = (ClaimsIdentity)User.Identity;
             var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);
@@ -272,7 +286,7 @@ namespace BulkyBook.Areas.Customer.Controllers
 
             ShoppingCartVM.ListCart = _unitOfWork.ShoppingCart
                                         .GetAll(c => c.ApplicationUserId == claim.Value,
-                                        includeProperties: "Product,Product.ImagesUrl");
+                                        includeProperties: "Product,Product.ImagesUrl").ToList();
 
             ShoppingCartVM.OrderHeader.PaymentStatus = SD.PaymentStatusPending;
             ShoppingCartVM.OrderHeader.OrderStatus = SD.StatusPending;
@@ -282,22 +296,40 @@ namespace BulkyBook.Areas.Customer.Controllers
             _unitOfWork.OrderHeader.Add(ShoppingCartVM.OrderHeader);
             _unitOfWork.Save();
 
-            foreach(var item in ShoppingCartVM.ListCart)
+
+            for (int i = 0; i < ShoppingCartVM.ListCart.Count(); i++)
             {
-                item.Price = item.Product.Price;
+                ShoppingCartVM.ListCart[i].Price = ShoppingCartVM.ListCart[i].Product.Price;
                 OrderDetails orderDetails = new OrderDetails()
                 {
-                    Size = item.Size,
-                    Color = item.Color,
-                    ProductId = item.ProductId,
+                    Size = CartVMObject.ListCart[i].Size,
+                    Color = CartVMObject.ListCart[i].Color,
+                    ProductId = ShoppingCartVM.ListCart[i].ProductId,
                     OrderId = ShoppingCartVM.OrderHeader.Id,
-                    Price = item.Price,
-                    Count = item.Count
+                    Price = ShoppingCartVM.ListCart[i].Price,
+                    Count = ShoppingCartVM.ListCart[i].Count
                 };
                 ShoppingCartVM.OrderHeader.OrderTotal += orderDetails.Count * orderDetails.Price;
                 _unitOfWork.OrderDetails.Add(orderDetails);
-                
             }
+
+            //int i = 0;
+            //foreach (var item in ShoppingCartVM.ListCart)
+            //{
+            //    item.Price = item.Product.Price;
+            //    OrderDetails orderDetails = new OrderDetails()
+            //    {
+            //        Size = CartVMObject.ListCart[i].Size,
+            //        Color = CartVMObject.ListCart[i].Color,
+            //        ProductId = item.ProductId,
+            //        OrderId = ShoppingCartVM.OrderHeader.Id,
+            //        Price = item.Price,
+            //        Count = item.Count
+            //    };
+            //    ShoppingCartVM.OrderHeader.OrderTotal += orderDetails.Count * orderDetails.Price;
+            //    _unitOfWork.OrderDetails.Add(orderDetails);
+            //    i++;
+            //}
 
             _unitOfWork.ShoppingCart.RemoveRange(ShoppingCartVM.ListCart);
             _unitOfWork.Save();

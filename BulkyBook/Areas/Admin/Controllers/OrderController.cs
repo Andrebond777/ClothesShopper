@@ -35,7 +35,7 @@ namespace BulkyBook.Areas.Admin.Controllers
             {
                 OrderHeader = _unitOfWork.OrderHeader.GetFirstOrDefault(u => u.Id == id,
                                                 includeProperties: "ApplicationUser"),
-                OrderDetails = _unitOfWork.OrderDetails.GetAll(o => o.OrderId == id, includeProperties: "Product")
+                OrderDetails = _unitOfWork.OrderDetails.GetAll(o => o.OrderId == id, includeProperties: "Product").ToList()
 
             };
             return View(OrderVM);

@@ -177,7 +177,8 @@ namespace BulkyBook.Areas.Customer.Controllers
                 //HttpContext.Session.SetObject(SD.ssShoppingCart, CartObject);
                 HttpContext.Session.SetInt32(SD.ssShoppingCart, count);
 
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Index", "Cart");
+                //return RedirectToAction(nameof(Index));
             }
             else
             {
@@ -188,7 +189,9 @@ namespace BulkyBook.Areas.Customer.Controllers
                     Product = productFromDb,
                     ProductId = productFromDb.Id
                 };
-                return RedirectToAction(nameof(Index));
+
+                return RedirectToAction("Index", "Cart");
+                //return RedirectToAction(nameof(Index));
             }
         }
 
