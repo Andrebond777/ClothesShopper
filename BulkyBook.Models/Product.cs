@@ -20,11 +20,10 @@ namespace BulkyBook.Models
         public double Price { get; set; }
         public List<FilePath> ImagesUrl { get; set; }
         public List<Color> Colors { get; set; }
-
         [Required]
-        public int CategoryId { get; set; }
-        
+        public int CategoryId { get; set; }      
         [ForeignKey("CategoryId")]
         public Category Category { get; set; }
+
     }
 }
