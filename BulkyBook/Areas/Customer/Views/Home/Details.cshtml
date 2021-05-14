@@ -33,26 +33,49 @@
 						<input hidden asp-for="ProductId" />
 						<div class="col-sm-6">
 							<div class="product-information"><!--/product-information-->
-								<h1>@Model.Product.Title</h1>
+								<h2 class="">@Model.Product.Title</h2>
                                 <span>
-                                    <span>@Model.Product.Price₴</span>
+                                    <span><b>@Model.Product.Price</b> грн</span>
                                 </span>
+                                <br />
                                 <span>
-                                    <select asp-for="Size" class="col-6">
-                                        <option value="Виберіть колір">Виберіть колір</option>
-                                        @for (int i = 0; i < @Model.Product.Colors.Count(); i++)
+                                    <select asp-for="Color" class="col-6 ml-2">
+                                        @if (@Model.Product.Colors.Count > 1)
                                         {
-                                            <option value="@Model.Product.Colors[i].Name">@Model.Product.Colors[i].Name</option>
+                                            <option value="Виберіть колір">Виберіть колір</option>
+                                            @for (int i = 0; i < @Model.Product.Colors.Count(); i++)
+                                            {
+                                                <option value="@Model.Product.Colors[i].Name">@Model.Product.Colors[i].Name</option>
+                                            }
+                                        }
+                                        else if (@Model.Product.Colors.Count == 1)
+                                        {
+                                            <option value="@Model.Product.Colors[0].Name">@Model.Product.Colors[0].Name</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="Кольори відсутні">Кольори відсутні</option>
                                         }
                                     </select>
                                     <p></p>
-                                    <select asp-for="Size" class="col-6">
+                                    <select asp-for="Size" class="col-6 ml-2">
                                         <option value="Виберіть розмір">Виберіть розмір</option>
-                                        <option value="XS">XS</option>
-                                        <option value="S">S</option>
-                                        <option value="M">M</option>
-                                        <option value="L">L</option>
-                                        <option value="XL">XL</option>
+                                        @if (Model.Product.Category.Name == "Діти")
+                                        {
+                                            <option value="104-110">104-110</option>
+                                            <option value="116-122">116-122</option>
+                                            <option value="128-134">128-134</option>
+                                            <option value="140-146">140-146</option>
+                                            <option value="152-158">152-158</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="XS">XS</option>
+                                            <option value="S">S</option>
+                                            <option value="M">M</option>
+                                            <option value="L">L</option>
+                                            <option value="XL">XL</option>
+                                        }
                                     </select>
 
                                     <span class="pt-2">

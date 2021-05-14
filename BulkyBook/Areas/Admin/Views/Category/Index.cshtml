@@ -4,16 +4,15 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+
 
 <br />
 <div class="row">
     <div class="col-6">
-        <h2 class="text-primary">Category List </h2>
+        <h2 class="purple">Список категорій</h2>
     </div>
     <div class="col-6 text-right">
-        <a class="btn btn-primary" asp-action="Upsert"><i class="fas fa-plus"></i> &nbsp; Create New Category</a>
+        <a class="btn btn-primary" asp-action="Upsert"><i class="fas fa-plus"></i> &nbsp; Створити нову категорію</a>
     </div>
 </div>
 
@@ -25,7 +24,7 @@
         <table class="table table-striped border">
             <tr class="table-secondary">
                 <th>
-                    Catgeory Name
+                    Назва категорії
                 </th>
                 <th></th>
             </tr>
@@ -58,7 +57,7 @@
     }
     else
     {
-        <p> No Categories Exists.</p>
+        <p> Категорії відсутні</p>
     }
 </div>
 

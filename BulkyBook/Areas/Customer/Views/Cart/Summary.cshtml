@@ -12,10 +12,10 @@
                 <div class="card-header bg-dark text-light ml-0 row container">
                     <div class="col-6">
                         <i class="fa fa-shopping-cart"></i> &nbsp;
-                        Order Summary
+                        Підсумок Замовлення
                     </div>
                     <div class="col-6 text-right">
-                        <a asp-area="Customer" asp-controller="Cart" asp-action="Index" class="btn btn-outline-info btn-sm">Back to Cart</a>
+                        <a asp-area="Customer" asp-controller="Cart" asp-action="Index" class="btn btn-outline-light btn-sm">Назад</a>
                     </div>
                 </div>
                 <div class="card-body">
@@ -24,7 +24,7 @@
                             <div class="col-12 col-lg-6 pb-2">
                                 <div class="row">
                                     <h4 class="d-flex justify-content-between align-items-center mb-3">
-                                        <span class="text-info">Введіть контактні дані:</span>
+                                        <span class="purple">Введіть контактні дані:</span>
                                     </h4>
                                 </div>
                                 <div class="row my-1">
@@ -101,7 +101,7 @@
                             </div>
                             <div class="col-12 col-lg-3 offset-lg-1">
                                 <h4 class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="text-info">Всього:</span>
+                                    <span class="purple">Всього:</span>
                                 </h4>
                                 <ul class="list-group mb-3">
                                     @*@foreach (var details in Model.ListCart)
@@ -115,10 +115,10 @@
                                             </li>
                                         }*@
                                     <li class="list-group-item d-flex justify-content-center bg-light">
-                                        <h4 class="text-info"><b>@(Model.OrderHeader.OrderTotal)</b> грн</h4>
+                                        <h4 class="purple"><b>@(Model.OrderHeader.OrderTotal)</b> грн</h4>
                                     </li>
                                 </ul>
-                                <button type="submit" value="Place Order" class="btn btn-primary form-control">Розмістити замовлення</button>
+                                <button type="submit" value="Place Order" class="btn btn-dark form-control">Розмістити замовлення</button>
                             </div>
                         </div>
                     </div>
@@ -266,49 +266,61 @@
                             {
 
                                 @*<input hidden asp-for="@item.ProductId" />*@
-                                <tr class="">
-                                    <td class="cart_product">
-                                        <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank"><img src="@Model.ListCart[i].Product.ImagesUrl[0].Path" alt="Фото..." height="60"></a>
-                                    </td>
-                                    <td class="cart_description text-center">
-                                        <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank">@Model.ListCart[i].Product.Title</a>
-                                    </td>
-                                    <td class="cart_price">
-                                        @Model.ListCart[i].Product.Price грн
-                                    </td>
-                                    <td class="cart_quantity">
-                                        <div class="cart_quantity_button">
-                                            <a class="cart_quantity_down" asp-action="minusSummary" asp-route-cartId="@Model.ListCart[i].Id"> - </a>
-                                            <input class="cart_quantity_input" type="text" name="quantity" value="@Model.ListCart[i].Count" autocomplete="off" size="2">
-                                            <a class="cart_quantity_up" asp-action="plusSummary" asp-route-cartId="@Model.ListCart[i].Id"> + </a>
-                                        </div>
-                                    </td>
-                                    <td class="cart_select">
-                                        <select asp-for="@Model.ListCart[i].Size" class="col-11">
-                                            <option value="Виберіть розмір">Виберіть розмір</option>
+                            <tr class="">
+                                <td class="cart_product">
+                                    <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank"><img src="@Model.ListCart[i].Product.ImagesUrl[0].Path" alt="Фото..." height="60"></a>
+                                </td>
+                                <td class="cart_description text-center">
+                                    <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank">@Model.ListCart[i].Product.Title</a>
+                                </td>
+                                <td class="cart_price">
+                                    @Model.ListCart[i].Product.Price грн
+                                </td>
+                                <td class="cart_quantity">
+                                    <div class="cart_quantity_button">
+                                        <a class="cart_quantity_down" asp-action="minusSummary" asp-route-cartId="@Model.ListCart[i].Id"> - </a>
+                                        <input class="cart_quantity_input" type="text" name="quantity" value="@Model.ListCart[i].Count" autocomplete="off" size="2">
+                                        <a class="cart_quantity_up" asp-action="plusSummary" asp-route-cartId="@Model.ListCart[i].Id"> + </a>
+                                    </div>
+                                </td>
+                                <td class="cart_select">
+                                    <select asp-for="@Model.ListCart[i].Size" class="col-11">
+                                        <option value="Виберіть розмір">Виберіть розмір</option>
+                                        @if (Model.ListCart[i].Product.Category.Name == "Діти")
+                                        {
+                                            <option value="104-110">104-110</option>
+                                            <option value="116-122">116-122</option>
+                                            <option value="128-134">128-134</option>
+                                            <option value="140-146">140-146</option>
+                                            <option value="152-158">152-158</option>
+                                        }
+                                        else
+                                        {
                                             <option value="XS">XS</option>
                                             <option value="S">S</option>
                                             <option value="M">M</option>
                                             <option value="L">L</option>
                                             <option value="XL">XL</option>
-                                        </select>
-                                    </td>
-                                    <td class="cart_select">
-                                        <select name="@Model.ListCart[i].Color" class="col-11">
-                                            <option value="Виберіть колір">Виберіть колір</option>
-                                            <option value="Білий">Білий</option>
-                                            <option value="Синій">Синій</option>
-                                            <option value="Червоний">Червоний</option>
-                                        </select>
-                                    </td>
+                                        }
+                                    </select>
+                                </td>
+                                <td class="cart_select">
+                                    <select asp-for="@Model.ListCart[i].Color" class="col-11">
+                                        <option value="Виберіть колір">Виберіть колір</option>
+                                        @for (int j = 0; j < Model.ListCart[i].Product.Colors.Count(); j++)
+                                        {
+                                            <option value="@Model.ListCart[i].Product.Colors[j].Name">@Model.ListCart[i].Product.Colors[j].Name</option>
+                                        }
+                                    </select>
+                                </td>
 
-                                    @*<td class="cart_total">
-                            <p class="cart_total_price"><b>@item.OneTypeTotal</b> грн</p>
-                        </td>*@
-                                    <td class="cart_delete">
-                                        <a class="cart_quantity_delete" asp-action="removeSummary" asp-route-cartId="@Model.ListCart[i].Id"><i class="fa fa-times"></i></a>
-                                    </td>
-                                </tr>
+                                @*<td class="cart_total">
+            <p class="cart_total_price"><b>@item.OneTypeTotal</b> грн</p>
+        </td>*@
+                                <td class="cart_delete">
+                                    <a class="cart_quantity_delete" asp-action="removeSummary" asp-route-cartId="@Model.ListCart[i].Id"><i class="fa fa-times"></i></a>
+                                </td>
+                            </tr>
                                 }
                         </tbody>
                     </table>

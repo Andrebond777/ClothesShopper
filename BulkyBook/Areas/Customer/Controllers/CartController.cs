@@ -216,15 +216,16 @@ namespace BulkyBook.Areas.Customer.Controllers
             {
                 OrderHeader = new Models.OrderHeader(),
                 ListCart = _unitOfWork.ShoppingCart.GetAll(c => c.ApplicationUserId == claim.Value,
-                                                            includeProperties: "Product,Product.ImagesUrl,Product.Colors").ToList()
+                                                            includeProperties: "Product,Product.ImagesUrl,Product.Colors,Product.Category").ToList()
             };
 
             if (!ShoppingCartVM.ListCart.Any())
                 return RedirectToAction(nameof(Index));
 
-            for (int i = 0; i < cartFromDb.ListCart.Count(); i++)
+            for (int i = 0; i < cartFromDb.ListCart.Count; i++)
             {
                 cartFromDb.ListCart[i].Size = CartVMObject.ListCart[i].Size;
+                cartFromDb.ListCart[i].Color = CartVMObject.ListCart[i].Color;
             }
 
             //foreach (var item in cartFromDb.ListCart)
@@ -251,7 +252,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             {
                 OrderHeader = new Models.OrderHeader(),
                 ListCart = _unitOfWork.ShoppingCart.GetAll(c => c.ApplicationUserId == claim.Value,
-                                                            includeProperties: "Product,Product.ImagesUrl,Product.Colors").ToList()
+                                                            includeProperties: "Product,Product.ImagesUrl,Product.Colors,Product.Category").ToList()
             };
 
             if (!ShoppingCartVM.ListCart.Any())

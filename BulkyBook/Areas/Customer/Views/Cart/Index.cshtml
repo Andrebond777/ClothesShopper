@@ -28,7 +28,7 @@
                                 @*<input hidden asp-for="@item.ProductId" />*@
                                 <tr class="">
                                     <td class="cart_product">
-                                        <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank"><img src="@Model.ListCart[i].Product.ImagesUrl[0].Path" alt="Фото..." height="60"></a>
+                                        <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank"><img src="@Model.ListCart[i].Product.ImagesUrl[0].Path" alt="Фото..." width="150"></a>
                                     </td>
                                     <td class="cart_description text-center">
                                         <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank">@Model.ListCart[i].Product.Title</a>
@@ -65,12 +65,12 @@
                                         </select>
                                     </td>
                                     <td class="cart_select">
-                                        <select name="@Model.ListCart[i].Color" class="col-11">
-                                        @for (int j = 0; j < Model.ListCart.Count; j++)
-                                        {
-
-                                            <option value="@Model.ListCart[j].Product.Category.Name">@Model.ListCart[j].Product.Category.Name</option>
-                                        }
+                                        <select asp-for="@Model.ListCart[i].Color" class="col-11">
+                                            <option value="Виберіть колір">Виберіть колір</option>
+                                            @for (int j = 0; j < Model.ListCart[i].Product.Colors.Count(); j++)
+                                            {
+                                                <option value="@Model.ListCart[i].Product.Colors[j].Name">@Model.ListCart[i].Product.Colors[j].Name</option>
+                                            }
                                         </select>
                                     </td>
 
@@ -89,27 +89,29 @@
         </section> <!--/#cart_items-->
 
         <section id="do_action">
-            <div class="container">
+            <div class="container ">
                 @*<div class="heading">
                         <h3>What would you like to do next?</h3>
                         <p>Choose if you have a discount code or reward points you want to use or would like to estimate your delivery cost.</p>
                     </div>*@
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="total_area col-sm-5">
-                            <ul>
-                                <li>Всього <span><b>@Model.OrderHeader.OrderTotal</b> грн</span></li>
+                <div class="row pull-right col-sm-12">
+                    <div class="">
+                        <div class="total_area col-sm-12">
+                            <ul class="pull-left">
+                                <li>Всього: <b class="purple">@Model.OrderHeader.OrderTotal грн</b></li>
                             </ul>
-                            <div class="text-center">
+
+
 
                                 @*<a class="btn btn-default check_out" asp-action="Summary">Продовжити</a>*@
                                 
-                                <button type="submit" class="btn btn-fefault cart pull-left pt-2" @*value="Add to Cart"*@>
+                                <button type="submit" class="btn btn-fefault cart pull-right pt-2" @*value="Add to Cart"*@>
                                     Продовжити
                                 </button>
 
                                 @*<a  class="btn btn-default check_out" asp-action="Clear" asp-route-listCart="@Model">Продовжити</a>*@
-                            </div>
+
+
                         </div>
                     </div>
                 </div>
@@ -122,6 +124,6 @@ else
     <div class="EmptyCart">
         <img src="~/images/cart/EmptyCart.png" width="300" alt="Кошик покупок" />
         <p><b>Кошик покупок порожній!</b></p>
-        <a class="btn btn-default btn-outline-info btn-sm" asp-area="Customer" asp-controller="Home" asp-action="Index">Продовжити</a>
+        <a class="btn btn-default btn-outline-secondary btn-sm" asp-area="Customer" asp-controller="Home" asp-action="Index">Продовжити</a>
     </div>
 }

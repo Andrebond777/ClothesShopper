@@ -58,7 +58,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult Details(int id)
         {
             var productFromDb = _unitOfWork.Product.
-                        GetFirstOrDefault(u => u.Id == id, "ImagesUrl,Colors");
+                        GetFirstOrDefault(u => u.Id == id, "ImagesUrl,Colors,Category");
             ShoppingCart cartObj = new ShoppingCart()
             {
                 Product = productFromDb,
@@ -73,7 +73,7 @@ namespace BulkyBook.Areas.Customer.Controllers
         public IActionResult AddToCart(int id)
         {
             var prodFromDb = _unitOfWork.Product.
-                        GetFirstOrDefault(u => u.Id == id, "ImagesUrl,Colors");
+                        GetFirstOrDefault(u => u.Id == id, "ImagesUrl,Colors,Category");
             ShoppingCart CartObject = new ShoppingCart()
             {
                 Product = prodFromDb,
@@ -97,7 +97,7 @@ namespace BulkyBook.Areas.Customer.Controllers
 
                 ShoppingCart cartFromDb = _unitOfWork.ShoppingCart.GetFirstOrDefault(
                     u => u.ApplicationUserId == CartObject.ApplicationUserId && u.ProductId == CartObject.ProductId
-                    , includeProperties: "Product,Product.ImagesUrl,Colors");
+                    , includeProperties: "Product,Product.ImagesUrl,Colors,Category");
 
                 if (cartFromDb == null)
                 {

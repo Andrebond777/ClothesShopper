@@ -15,7 +15,6 @@ namespace BulkyBook.Models
         public string Description { get; set; }
         public string Consist { get; set; }
         public string CareConditions { get; set; }
-        //public IEnumerable<string> Colors { get; set; }
         [Required]
         [Range(1, 10000000)]
         public double Price { get; set; }

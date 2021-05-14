@@ -72,7 +72,7 @@
                 <div class="row">
                     <div class="col-sm-4">
                         <div class="logo pull-left">
-                            <a asp-area="Customer" asp-controller="Home" asp-action="Index"><img src="~/images/home/logo.png" alt="logo" width="100" /></a>
+                            <a asp-area="Customer" asp-controller="Home" asp-action="Index"><img src="~/images/home/logo.png" alt="logo" height="60" /></a>
                         </div>
                         <div class="btn-group pull-right">
                             @*<div class="btn-group">
@@ -156,7 +156,7 @@
                         <div class="mainmenu pull-left">
                             <ul class="nav navbar-nav collapse navbar-collapse">
 
-                                <li><a class="active" asp-area="Customer" asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i></a></li>
+                                <li><a class="" asp-area="Customer" asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i></a></li>
                                 @*<li class="dropdown">
                                         <a href="#">Shop<i class="fa fa-angle-down"></i></a>
                                         <ul role="menu" class="sub-menu">
@@ -187,7 +187,7 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="col-sm-3">
+                    <div class="col-sm-3 search_form">
                         @*<div class="search_box pull-right">
                                 <input type="text" placeholder="Search" />
                             </div>*@
@@ -195,8 +195,8 @@
                             <p>
                                 @*<input type="text" name="SearchString" />
                                     <input type="submit" value="Пошук" />*@
-                                <input type="text" placeholder="Пошук" name="SearchString" class="mb-5" />
-                                <button class="btn btn-outline-secondary bg-white border-start-0 border rounded-pill ms-n3" type="submit">
+                                <input type="text" placeholder="Пошук" name="SearchString" class="mb-0" />
+                                <button class="btn btn-outline-secondary border-start-0 border rounded-pill ms-n3" type="submit">
                                     <i class=" fa fa-search"></i>
                                 </button>
                             </p>
@@ -227,92 +227,12 @@
     </div>
 
     <footer id="footer">
-        <!--Footer-->
-        <div class="footer-top">
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-2">
-                        <div class="companyinfo">
-                            <h2><span>e</span>-shopper</h2>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,sed do eiusmod tempor</p>
-                        </div>
-                    </div>
-                    <div class="col-sm-7">
-                        <div class="col-sm-3">
-                            <div class="video-gallery text-center">
-                                <a href="#">
-                                    <div class="iframe-img">
-                                        <img src="~/images/home/iframe1.png" alt="" />
-                                    </div>
-                                    <div class="overlay-icon">
-                                        <i class="fa fa-play-circle-o"></i>
-                                    </div>
-                                </a>
-                                <p>Circle of Hands</p>
-                                <h2>24 DEC 2014</h2>
-                            </div>
-                        </div>
 
-                        <div class="col-sm-3">
-                            <div class="video-gallery text-center">
-                                <a href="#">
-                                    <div class="iframe-img">
-                                        <img src="~/images/home/iframe2.png" alt="" />
-                                    </div>
-                                    <div class="overlay-icon">
-                                        <i class="fa fa-play-circle-o"></i>
-                                    </div>
-                                </a>
-                                <p>Circle of Hands</p>
-                                <h2>24 DEC 2014</h2>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-3">
-                            <div class="video-gallery text-center">
-                                <a href="#">
-                                    <div class="iframe-img">
-                                        <img src="~/images/home/iframe3.png" alt="" />
-                                    </div>
-                                    <div class="overlay-icon">
-                                        <i class="fa fa-play-circle-o"></i>
-                                    </div>
-                                </a>
-                                <p>Circle of Hands</p>
-                                <h2>24 DEC 2014</h2>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-3">
-                            <div class="video-gallery text-center">
-                                <a href="#">
-                                    <div class="iframe-img">
-                                        <img src="~/images/home/iframe4.png" alt="" />
-                                    </div>
-                                    <div class="overlay-icon">
-                                        <i class="fa fa-play-circle-o"></i>
-                                    </div>
-                                </a>
-                                <p>Circle of Hands</p>
-                                <h2>24 DEC 2014</h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="address">
-                            <img src="~/images/home/map.png" alt="" />
-                            <p>505 S Atlantic Ave Virginia Beach, VA(Virginia)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-widget">
+        <div class="">
             <div class="container">
                 <div class="row">
                     
-                    <div class="col-sm-2">
+                    @*<div class="col-sm-2">
                         <div class="single-widget">
                             <h2>Quock Shop</h2>
                             <ul class="nav nav-pills nav-stacked">
@@ -347,11 +267,10 @@
                                 <li><a href="#">Copyright</a></li>
                             </ul>
                         </div>
-                    </div>
-                    <div class="col-sm-3">
+                    </div>*@
+                    @*<div class="col-sm-12">
                         <div class="single-widget">
-                            <h2>Контакти</h2>
-                            <ul class="nav nav-pills nav-stacked">
+                            <ul class="nav-pills">
                                 <li><a href="tel:+380976443016"> +38 097 644 30 16</a></li>
                                 <li><a href="tel:+380634370449"> +38 063 437 04 49</a></li>
                                 <li><a href="https://goo.gl/maps/TqMvW5ubCA2PJgZs7" target="_blank"> Ірпінь, вул. Українська, 48а</a></li>
@@ -359,18 +278,40 @@
                                 <li><a href="https://instagram.com/brand_yfn?igshid=vo3c7uzv2uze" target="_blank"><img src="~/images/home/InstLogo.webp" width="35"/></a></li>
                             </ul>
                         </div>
-                    </div>
+                    </div>*@
 
                 </div>
             </div>
         </div>
 
-        <div class="footer-bottom">
+            <div class="header_top">
+            <!--header_top-->
             <div class="container">
-                <div class="row text-center">
-                    <p class="">Copyright © 2021 Brand Y'fn. All rights reserved.</p>
-                    @*<p class="pull-right">Designed by <span><a target="_blank" href="http://www.themeum.com">Themeum</a></span></p>*@
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="contactinfo social-icons">
+                            <ul class="nav nav-pills">
+                                <li><a href="tel:+380976443016"><i class="fa fa-phone"></i> +38 097 644 30 16</a></li>
+                                <li><a href="tel:+380634370449"><i class="fa fa-phone"></i> +38 063 437 04 49</a></li>
+                                <li><a href="https://instagram.com/brand_yfn?igshid=vo3c7uzv2uze" target="_blank"><i class="fa fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="contactinfo social-icons pull-right">
+                            <ul class="nav nav-pills">
+                                <li><a href="https://goo.gl/maps/TqMvW5ubCA2PJgZs7" target="_blank"><i class="fa fa-map-marker"></i> Ірпінь, вул. Українська, 48а</a></li>
+                                <li><a href="mailto: Brand.yfn.shop@gmail.com" target="_blank"><i class="fa fa-envelope"></i> Brand.yfn.shop@gmail.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
+            </div>
+        </div><!--/header_top-->
+
+        <div class="footer-bottom">
+            <div class="container text-center">
+                    <p class="">Copyright © 2021 Brand Y'fn. All rights reserved.</p>
             </div>
         </div>
 

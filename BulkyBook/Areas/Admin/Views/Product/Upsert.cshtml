@@ -2,7 +2,7 @@
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    var title = "Create Product";
+    var title = "Додати товар";
 }
 
 
@@ -15,13 +15,13 @@
             title = "Edit Product";
             <input type="hidden" asp-for="Product.Id" />
         }
-        <div class="col-12 border-bottom">
-            <h2 class="text-primary">@title</h2>
+        <div class="border-bottom center-block">
+            <h2 class="">@title</h2>
         </div>
-        <div class="col-8 pt-4">
+        <div class="col-10 pt-4 center-block">
             <div class="form-group row">
-                <div class="col-4">
-                    <label asp-for="Product.Title"></label>
+                <div class="col-2">
+                    <label asp-for="Product.Title">Назва</label>
                 </div>
                 <div class="col-8">
                     <input asp-for="Product.Title" class="form-control" />
@@ -29,32 +29,32 @@
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-4">
-                    <label asp-for="Product.Description"></label>
+                <div class="col-2">
+                    <label asp-for="Product.Description">Опис</label>
                 </div>
                 <div class="col-8">
                     <textarea asp-for="Product.Description" class="form-control"></textarea>
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-4">
-                    <label asp-for="Product.Consist"></label>
+                <div class="col-2">
+                    <label asp-for="Product.Consist">Склад</label>
                 </div>
                 <div class="col-8">
                     <textarea asp-for="Product.Consist" class="form-control"></textarea>
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-4">
-                    <label asp-for="Product.CareConditions"></label>
+                <div class="col-2">
+                    <label asp-for="Product.CareConditions">Умови догляду</label>
                 </div>
                 <div class="col-8">
                     <textarea asp-for="Product.CareConditions" class="form-control"></textarea>
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-4">
-                    <label asp-for="Product.Price"></label>
+                <div class="col-2">
+                    <label asp-for="Product.Price">Ціна</label>
                 </div>
                 <div class="col-8">
                     <input asp-for="Product.Price" class="form-control" />
@@ -62,47 +62,48 @@
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-4">
-                    <label asp-for="Product.Colors"></label>
+                <div class="col-2">
+                    <label>Кількість кольорів</label>
+                    <span class="text-danger"></span>
                 </div>
                 <div class="col-8">
-                    <input type="number" name="colorsQuantity" />
+                    <input  type="number" name="colorsQuantity" required/>
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-4">
-                    Category
+                <div class="col-2">
+                    <label>Категорія</label>
                 </div>
-                <div class="col-8">
-                    @Html.DropDownListFor(m => m.Product.CategoryId, Model.CategoryList, "-Select a Category",
+                <div class="col-4">
+                    @Html.DropDownListFor(m => m.Product.CategoryId, Model.CategoryList, "Виберіть категорію",
                    new { @class = "form-control" })
                     <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-4">
-                   Image
+                <div class="col-2">
+                    <label>Фотографії</label>
                 </div>
-                <div class="col-8">
+                <div class="col-4">
                     <input type="file" name="files" id="uploadBox" multiple class="form-control" />
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-8 offset-4">
+                <div class="col-8 offset-2">
                     @if (Model.Product.Id != 0)
                     {
                         <partial name="_EditAndBackToListButton" model="Model.Product.Id" />
                     }
                     else
                     {
-                <div class="row">
-                    <div class="col">
-                        <button type="submit" onclick="return validateInput()" class="btn btn-primary form-control">Додати кольори</button>
-                    </div>
-                    <div class="col">
-                        <a asp-action="Index" class="btn btn-success form-control">Back to List</a>
-                    </div>
-                </div>
+                        <div class="row">
+                            <div class="col">
+                                <button type="submit" onclick="return validateInput()" class="btn btn-success form-control">Продовжити</button>
+                            </div>
+                            <div class="col">
+                                <a asp-action="Index" class="btn btn-danger form-control">Відміна</a>
+                            </div>
+                        </div>
                     }
                 </div>
             </div>

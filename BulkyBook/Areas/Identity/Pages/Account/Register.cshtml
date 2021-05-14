@@ -21,7 +21,7 @@
                         <h3 class="col-12 text-success text-center py-4">
                             @if (User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Employee))
                             {
-                            <strong>Реєстрація нового аккаунта</strong> 
+                            <strong>Реєстрація нового користувача</strong> 
                             }
                 else
                 {
@@ -80,9 +80,9 @@
                         @if (User.IsInRole(SD.Role_Admin))
                         {
                     <div class="form-group">
-                        <label asp-for="Input.Role"></label>
+                        <label asp-for="Input.Role">Роль</label>
                         @Html.DropDownListFor(m => m.Input.Role, Model.Input.RoleList,
-                                           "-Please select a role", new { @class = "form-control" })
+                                           "Виберіть роль", new { @class = "form-control" })
                     </div>}
                         <div class="py-2">
                             <button type="submit" class="btn btn-success form-control">Зареєструватись</button>

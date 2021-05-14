@@ -26,8 +26,8 @@ function loadDataTable() {
                         //user is currently locked
                         return `
                             <div class="text-center">
-                                <a onclick=LockUnlock('${data.id}') class="btn btn-danger text-white" style="cursor:pointer; width:100px;">
-                                    <i class="fas fa-lock-open"></i>  Unlock
+                                <a onclick=LockUnlock('${data.id}') class="btn btn-danger text-white" style="cursor:pointer; width:150px;">
+                                    <i class="fas fa-lock-open"></i>  Розблокувати
                                 </a>
                             </div>
                            `;
@@ -35,8 +35,8 @@ function loadDataTable() {
                     else {
                         return `
                             <div class="text-center">
-                                <a onclick=LockUnlock('${data.id}') class="btn btn-success text-white" style="cursor:pointer; width:100px;">
-                                    <i class="fas fa-lock"></i>  Lock
+                                <a onclick=LockUnlock('${data.id}') class="btn btn-success text-white" style="cursor:pointer; width:150px;">
+                                    <i class="fas fa-lock"></i>  Заблокувати
                                 </a>
                             </div>
                            `;
