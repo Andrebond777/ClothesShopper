@@ -35,7 +35,7 @@ namespace BulkyBook.Areas.Customer.Controllers
             if (categoryName == null)
                 productList = _unitOfWork.Product.GetAll(includeProperties: "Category,ImagesUrl,Colors");
             else
-                productList = _unitOfWork.Product.GetAll(s => s.Category.Name == categoryName, includeProperties: "Category,ImagesUrl,Colors");
+                productList = _unitOfWork.Product.GetAll(s => s.Category.SubName == categoryName || s.Category.MainName == categoryName , includeProperties: "Category,ImagesUrl,Colors");
 
             if(searchString != null)
                 productList = productList.Where(x => x.Title.ToLower().Contains(searchString.ToLower()));
@@ -156,7 +156,7 @@ namespace BulkyBook.Areas.Customer.Controllers
 
                 ShoppingCart cartFromDb = _unitOfWork.ShoppingCart.GetFirstOrDefault(
                     u => u.ApplicationUserId == CartObject.ApplicationUserId && u.ProductId == CartObject.ProductId
-                    , includeProperties: "Product,Product.ImagesUrl,Colors");
+                    , includeProperties: "Product,Product.ImagesUrl,Product.Colors");
 
                 if (cartFromDb == null)
                 {
@@ -166,7 +166,6 @@ namespace BulkyBook.Areas.Customer.Controllers
                 else
                 {
                     cartFromDb.Count += CartObject.Count;
-                    //_unitOfWork.ShoppingCart.Update(cartFromDb);
                 }
                 _unitOfWork.Save();
 
@@ -174,7 +173,6 @@ namespace BulkyBook.Areas.Customer.Controllers
                     .GetAll(c => c.ApplicationUserId == CartObject.ApplicationUserId)
                     .ToList().Count();
 
-                //HttpContext.Session.SetObject(SD.ssShoppingCart, CartObject);
                 HttpContext.Session.SetInt32(SD.ssShoppingCart, count);
 
                 return RedirectToAction("Index", "Cart");

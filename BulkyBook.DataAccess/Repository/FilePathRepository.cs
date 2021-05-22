@@ -19,11 +19,10 @@ namespace BulkyBook.DataAccess.Repository
 
         public void Update(FilePath filePath)
         {
-            var objFromDb = _db.Categories.FirstOrDefault(s => s.Id == filePath.Id);
+            var objFromDb = _db.FilePaths.FirstOrDefault(s => s.Id == filePath.Id);
             if (objFromDb != null)
             {
-                objFromDb.Name = filePath.Path;
-               
+                objFromDb.Path = filePath.Path;
             }
         }
     }

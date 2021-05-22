@@ -60,7 +60,7 @@
                                     <p></p>
                                     <select asp-for="Size" class="col-6 ml-2">
                                         <option value="Виберіть розмір">Виберіть розмір</option>
-                                        @if (Model.Product.Category.Name == "Діти")
+                                        @if (Model.Product.Category.MainName == "Діти")
                                         {
                                             <option value="104-110">104-110</option>
                                             <option value="116-122">116-122</option>

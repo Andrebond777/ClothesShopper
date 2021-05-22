@@ -30,7 +30,7 @@ namespace BulkyBook.Areas.Admin.Controllers
             };
 
             var count = categoryVM.Categories.Count();
-            categoryVM.Categories = categoryVM.Categories.OrderBy(p => p.Name)
+            categoryVM.Categories = categoryVM.Categories.OrderBy(p => p.MainName)
                 .Skip((productPage - 1) * 2).Take(2).ToList();
 
             categoryVM.PagingInfo = new PagingInfo

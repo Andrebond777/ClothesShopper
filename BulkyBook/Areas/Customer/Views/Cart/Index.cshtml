@@ -46,7 +46,7 @@
                                     <td class="cart_select">
                                         <select asp-for="@Model.ListCart[i].Size" class="col-11">
                                             <option value="Виберіть розмір">Виберіть розмір</option>
-                                            @if (Model.ListCart[i].Product.Category.Name == "Діти")
+                                            @if (Model.ListCart[i].Product.Category.MainName == "Діти")
                                             {
                                                 <option value="104-110">104-110</option>
                                                 <option value="116-122">116-122</option>
@@ -105,7 +105,7 @@
 
                                 @*<a class="btn btn-default check_out" asp-action="Summary">Продовжити</a>*@
                                 
-                                <button type="submit" class="btn btn-fefault cart pull-right pt-2" @*value="Add to Cart"*@>
+                                <button type="submit" class="btn btn-fefault cart pull-right pt-2 pl-4 pr-4" @*value="Add to Cart"*@>
                                     Продовжити
                                 </button>
 

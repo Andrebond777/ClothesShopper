@@ -12,8 +12,9 @@ function loadDataTable() {
         },
         "columns": [
             { "data": "title", "width": "25%" },
-            { "data": "price", "width": "25%" },
-            { "data": "category.name", "width": "25%" },
+            { "data": "price", "width": "12%" },
+            { "data": "category.mainName", "width": "25%" },
+            { "data": "category.subName", "width": "25%" },
             {
                 "data": "id",
                 "render": function (data) {
@@ -27,7 +28,7 @@ function loadDataTable() {
                                 </a>
                             </div>
                            `;
-                }, "width": "15%"
+                }, "width": "12%"
             }
         ]
     });

@@ -73,8 +73,13 @@ namespace BulkyBook.Areas.Admin.Controllers
             ProductVM productVM = new ProductVM()
             {
                 Product=new Product(),
-                CategoryList = CatList.Select(i=> new SelectListItem { 
-                    Text = i.Name,
+                MainCategoryList = CatList.Select(i=> new SelectListItem { 
+                    Text = i.MainName,
+                    Value = i.Id.ToString()
+                }),
+                SubCategoryList = CatList.Select(i => new SelectListItem
+                {
+                    Text = i.SubName,
                     Value = i.Id.ToString()
                 }),
             };
@@ -171,11 +176,17 @@ namespace BulkyBook.Areas.Admin.Controllers
             else
             {
                 IEnumerable<Category> CatList = await _unitOfWork.Category.GetAllAsync();
-                productVM.CategoryList = CatList.Select(i => new SelectListItem
+                productVM.MainCategoryList = CatList.Select(i => new SelectListItem
                 {
-                    Text = i.Name,
+                    Text = i.MainName,
                     Value = i.Id.ToString()
                 });
+                productVM.SubCategoryList = CatList.Select(i => new SelectListItem
+                {
+                    Text = i.SubName,
+                    Value = i.Id.ToString()
+                });
+
                 if (productVM.Product.Id != 0)
                 {
                     productVM.Product = _unitOfWork.Product.Get(productVM.Product.Id);

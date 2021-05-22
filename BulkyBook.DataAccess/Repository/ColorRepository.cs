@@ -19,7 +19,7 @@ namespace BulkyBook.DataAccess.Repository
 
         public void Update(Color color)
         {
-            var objFromDb = _db.Categories.FirstOrDefault(s => s.Id == color.Id);
+            var objFromDb = _db.Colors.FirstOrDefault(s => s.Id == color.Id);
             if (objFromDb != null)
             {
                 objFromDb.Name = color.Name; 

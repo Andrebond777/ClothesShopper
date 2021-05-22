@@ -12,11 +12,11 @@
         @if (Model.Product.Id != 0)
         {
             //edit
-            title = "Edit Product";
+            title = "Редагувати товар";
             <input type="hidden" asp-for="Product.Id" />
         }
         <div class="border-bottom center-block">
-            <h2 class="">@title</h2>
+            <h2 class="purple">@title</h2>
         </div>
         <div class="col-10 pt-4 center-block">
             <div class="form-group row">
@@ -61,21 +61,34 @@
                     <span asp-validation-for="Product.Price" class="text-danger"></span>
                 </div>
             </div>
+            @if (Model.Product.Id == 0)
+            {
+                <div class="form-group row">
+                    <div class="col-2">
+                        <label>Кількість кольорів</label>
+                        <span class="text-danger"></span>
+                    </div>
+                    <div class="col-8">
+                        <input  type="number" name="colorsQuantity" required/>
+                    </div>
+                </div>
+            }
             <div class="form-group row">
                 <div class="col-2">
-                    <label>Кількість кольорів</label>
-                    <span class="text-danger"></span>
+                    <label>Основна Категорія</label>
                 </div>
-                <div class="col-8">
-                    <input  type="number" name="colorsQuantity" required/>
+                <div class="col-4">
+                    @Html.DropDownListFor(m => m.Product.CategoryId, Model.MainCategoryList, "Виберіть категорію",
+                   new { @class = "form-control" })
+                    <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
                 </div>
             </div>
             <div class="form-group row">
                 <div class="col-2">
-                    <label>Категорія</label>
+                    <label>Другорядна Категорія</label>
                 </div>
                 <div class="col-4">
-                    @Html.DropDownListFor(m => m.Product.CategoryId, Model.CategoryList, "Виберіть категорію",
+                    @Html.DropDownListFor(m => m.Product.CategoryId, Model.SubCategoryList, "Виберіть категорію",
                    new { @class = "form-control" })
                     <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
                 </div>

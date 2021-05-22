@@ -11,7 +11,7 @@ function loadDataTable() {
             "url": "/Admin/Category/GetAll"
         },
         "columns": [
-            { "data": "name", "width": "60%" },
+            { "data": "mainName", "subName", "width": "60%" },
             {
                 "data": "id",
                 "render": function (data) {
