@@ -51,6 +51,7 @@ namespace BulkyBook.Areas.Customer.Controllers
                 HttpContext.Session.SetInt32(SD.ssShoppingCart, count);
             }
 
+            ViewBag.Categories = _unitOfWork.Category.GetAll();
 
             return View(productList);
         }

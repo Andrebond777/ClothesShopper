@@ -55,7 +55,7 @@ namespace BulkyBook.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        public async Task<IActionResult> Upsert(int? id)
+        public IActionResult Upsert(int? id)
         {
             
             //var product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
@@ -69,7 +69,7 @@ namespace BulkyBook.Areas.Admin.Controllers
             //    _unitOfWork.SaveChanges();
             //}
 
-            IEnumerable<Category> CatList = await _unitOfWork.Category.GetAllAsync();
+            IEnumerable<Category> CatList = _unitOfWork.Category.GetAll();
             ProductVM productVM = new ProductVM()
             {
                 Product=new Product(),
@@ -107,7 +107,7 @@ namespace BulkyBook.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Upsert(ProductVM productVM, int colorsQuantity)
+        public IActionResult Upsert(ProductVM productVM, int colorsQuantity)
         {
 
             if (ModelState.IsValid)
@@ -175,7 +175,7 @@ namespace BulkyBook.Areas.Admin.Controllers
             }
             else
             {
-                IEnumerable<Category> CatList = await _unitOfWork.Category.GetAllAsync();
+                IEnumerable<Category> CatList = _unitOfWork.Category.GetAll();
                 productVM.MainCategoryList = CatList.Select(i => new SelectListItem
                 {
                     Text = i.MainName,

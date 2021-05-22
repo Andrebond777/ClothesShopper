@@ -22,11 +22,11 @@ namespace BulkyBook.Areas.Admin.Controllers
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<IActionResult> Index(int productPage =1)
+        public IActionResult Index(int productPage =1)
         {
             CategoryVM categoryVM = new CategoryVM()
             {
-                Categories = await _unitOfWork.Category.GetAllAsync()
+                Categories = _unitOfWork.Category.GetAll()
             };
 
             var count = categoryVM.Categories.Count();
@@ -44,7 +44,7 @@ namespace BulkyBook.Areas.Admin.Controllers
             return View(categoryVM);
         }
 
-        public async Task<IActionResult> Upsert(int? id)
+        public IActionResult Upsert(int? id)
         {
             Category category = new Category();
             if (id == null)
@@ -53,7 +53,7 @@ namespace BulkyBook.Areas.Admin.Controllers
                 return View(category);
             }
             //this is for edit
-            category = await _unitOfWork.Category.GetAsync(id.GetValueOrDefault());
+            category = _unitOfWork.Category.Get(id.GetValueOrDefault());
             if (category == null)
             {
                 return NotFound();
@@ -64,13 +64,13 @@ namespace BulkyBook.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Upsert(Category category)
+        public IActionResult Upsert(Category category)
         {
             if (ModelState.IsValid)
             {
                 if (category.Id == 0)
                 {
-                    await _unitOfWork.Category.AddAsync(category);
+                    _unitOfWork.Category.Add(category);
                     
                 }
                 else
@@ -87,23 +87,23 @@ namespace BulkyBook.Areas.Admin.Controllers
         #region API CALLS
 
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public IActionResult GetAll()
         {
-            var allObj = await _unitOfWork.Category.GetAllAsync();
+            var allObj = _unitOfWork.Category.GetAll();
             return Json(new { data = allObj });
         }
 
         [HttpDelete]
-        public async Task<IActionResult> Delete(int id)
+        public IActionResult Delete(int id)
         {
-            var objFromDb =  await _unitOfWork.Category.GetAsync(id);
+            var objFromDb =  _unitOfWork.Category.Get(id);
             if (objFromDb == null)
             {
                 TempData["Error"] = "Error deleting Category";
                 return Json(new { success = false, message = "Error while deleting" });
             }
 
-            await _unitOfWork.Category.RemoveAsync(objFromDb);
+            _unitOfWork.Category.Remove(objFromDb);
             _unitOfWork.Save();
 
             TempData["Success"] = "Category successfully deleted";

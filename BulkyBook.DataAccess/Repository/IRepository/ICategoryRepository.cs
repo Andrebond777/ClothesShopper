@@ -5,7 +5,7 @@ using System.Text;
 
 namespace BulkyBook.DataAccess.Repository.IRepository
 {
-    public interface ICategoryRepository : IRepositoryAsync<Category>
+    public interface ICategoryRepository : IRepository<Category>
     {
         void Update(Category category);
     }
