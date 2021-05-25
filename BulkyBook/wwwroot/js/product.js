@@ -11,10 +11,10 @@ function loadDataTable() {
             "url": "/Admin/Product/GetAll"
         },
         "columns": [
-            { "data": "title", "width": "25%" },
-            { "data": "price", "width": "12%" },
-            { "data": "category.mainName", "width": "25%" },
-            { "data": "category.subName", "width": "25%" },
+            { "data": "title", "width": "20%" },
+            { "data": "price", "width": "15%" },
+            { "data": "category.mainName", "width": "20%" },
+            { "data": "category.subName", "width": "20%" },
             {
                 "data": "id",
                 "render": function (data) {
@@ -23,12 +23,15 @@ function loadDataTable() {
                                 <a href="/Admin/Product/Upsert/${data}" class="btn btn-success text-white" style="cursor:pointer">
                                     <i class="fas fa-edit"></i> 
                                 </a>
+                                <a href="/Admin/Product/DeleteImages/${data}" class="btn btn-warning text-white" style="cursor:pointer">
+                                    <i class="fas fa-image"></i> 
+                                </a>
                                 <a onclick=Delete("/Admin/Product/Delete/${data}") class="btn btn-danger text-white" style="cursor:pointer">
                                     <i class="fas fa-trash-alt"></i> 
                                 </a>
                             </div>
                            `;
-                }, "width": "12%"
+                }, "width": "15%"
             }
         ]
     });

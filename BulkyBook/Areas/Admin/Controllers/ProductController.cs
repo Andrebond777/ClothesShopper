@@ -55,20 +55,44 @@ namespace BulkyBook.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        public IActionResult DeleteImages(int? id)
+        {
+            if (id == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            IEnumerable<Category> CatList = _unitOfWork.Category.GetAll();
+            ProductVM productVM = new ProductVM()
+            {
+                Product = new Product(),
+                MainCategoryList = CatList.Select(i => new SelectListItem
+                {
+                    Text = i.MainName,
+                    Value = i.Id.ToString()
+                }),
+                SubCategoryList = CatList.Select(i => new SelectListItem
+                {
+                    Text = i.SubName,
+                    Value = i.Id.ToString()
+                }),
+            };
+
+            productVM.Product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl,Colors");
+            if (productVM.Product == null)
+            {
+                return NotFound();
+            }
+
+            productVM.Product.ImagesUrl.RemoveAll(i => true);
+            _unitOfWork.Product.Update(productVM.Product);
+            _unitOfWork.Save();
+
+            return RedirectToAction(nameof(Index));
+        }
+
         public IActionResult Upsert(int? id)
         {
-            
-            //var product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
-            //if (product == null)
-            //{
-            //    return NotFound();
-            //}
-            //else
-            //{
-            //    product.ImagesUrl.Add(filePath);
-            //    _unitOfWork.SaveChanges();
-            //}
-
             IEnumerable<Category> CatList = _unitOfWork.Category.GetAll();
             ProductVM productVM = new ProductVM()
             {
@@ -90,19 +114,12 @@ namespace BulkyBook.Areas.Admin.Controllers
                 return View(productVM);
             }
 
-            //this is for edit
-            //var product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl");
             productVM.Product = _unitOfWork.Product.GetFirstOrDefault(_ => _.Id == id, "ImagesUrl,Colors");
             if (productVM.Product == null)
             {
                 return NotFound();
             }
-            //productVM.Product.Colors = new List<Color>(3);
-            //productVM.Product.Colors[0].Name = "One";
-            //productVM.Product.Colors[1].Name = "Two";
-            //productVM.Product.Colors[2].Name = "Three";
             return View(productVM);
-
         }
 
         [HttpPost]

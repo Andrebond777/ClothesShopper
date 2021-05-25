@@ -32,7 +32,13 @@
                             {
                                 <div class="single-products col-sm-4">
                                     <div class="productinfo text-center">
-                                        <a asp-action="Details" asp-route-id="@product.Id"> <img src="@product.ImagesUrl[0].Path" alt="Фото..." /> </a>
+                                        
+                                        <a asp-action="Details" asp-route-id="@product.Id">
+                                        @if (product.ImagesUrl.Count() > 0)
+                                        {
+                                            <img src="@product.ImagesUrl[0].Path" alt="Фото..." />
+                                        }
+                                        </a>
                                         <h2 class="pt-1">@product.Price₴</h2>
                                         <p>@product.Title</p>
                                         <a asp-action="AddToCartFromIndex" asp-route-id="@product.Id" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Купити</a>

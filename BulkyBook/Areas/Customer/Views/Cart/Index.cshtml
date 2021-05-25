@@ -28,7 +28,12 @@
                                 @*<input hidden asp-for="@item.ProductId" />*@
                                 <tr class="">
                                     <td class="cart_product">
-                                        <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank"><img src="@Model.ListCart[i].Product.ImagesUrl[0].Path" alt="Фото..." width="150"></a>
+                                        <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank">
+                                        @if (Model.ListCart[i].Product.ImagesUrl.Count() > 0)
+                                        {
+                                            <img src="@Model.ListCart[i].Product.ImagesUrl[0].Path" alt="Фото..." width="150">
+                                        }
+                                        </a>
                                     </td>
                                     <td class="cart_description text-center">
                                         <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.ListCart[i].Product.Id" target="_blank">@Model.ListCart[i].Product.Title</a>
