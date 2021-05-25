@@ -23,9 +23,11 @@ function loadDataTable() {
                                 <a href="/Admin/Product/Upsert/${data}" class="btn btn-success text-white" style="cursor:pointer">
                                     <i class="fas fa-edit"></i> 
                                 </a>
+
                                 <a href="/Admin/Product/DeleteImages/${data}" class="btn btn-warning text-white" style="cursor:pointer">
                                     <i class="fas fa-image"></i> 
                                 </a>
+
                                 <a onclick=Delete("/Admin/Product/Delete/${data}") class="btn btn-danger text-white" style="cursor:pointer">
                                     <i class="fas fa-trash-alt"></i> 
                                 </a>
